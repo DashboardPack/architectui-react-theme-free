@@ -19,7 +19,7 @@ Smaller page loads, dependency refresh and fixes — see [Changelog.md](Changelo
 - **The JavaScript shared by all pages is about 36% smaller** (560 kB → 360 kB gzipped): pages without charts no longer download the chart libraries.
 - **Plain `npm install` works**, without `--legacy-peer-deps`.
 - **Needs Node.js 22.22.2+, 24.15+ or 26+.**
-- **Dark mode covers the whole template**: header, sidebar, footer, tables, progress circles, icons, calendar, mailbox and chat follow it. New visitors start in light mode; choose Auto or Dark in the settings panel.
+- **Dark mode now covers** the header, sidebar, footer, tables, progress circles, icons, calendar, mailbox, chat, modals, popovers, menus, chart tooltips and the guided tour. New visitors start in light mode; choose Auto or Dark in the settings panel.
 - **All 9 color schemes compile again.**
 - **Fixed**: the Bootstrap carousel crashed its page, forms put the typed text in the page address, notifications were hidden behind the header, the Week view of the calendar was broken, the lists of Mailbox, Chat and FAQ were unusable on phones, and the tab bars did not mark the open tab.
 - **Removed**: the Tree View page, form examples that no page showed, and packages that only they used. ⚠️ If your project uses one of them, see the changelog.
@@ -226,7 +226,7 @@ npm run test:coverage # v8 coverage report under coverage/
 
 Shared setup (matchers, RTL cleanup, `matchMedia` / `ResizeObserver` / `localStorage` shims) is in [vitest.setup.js](vitest.setup.js); config is in [vitest.config.js](vitest.config.js).
 
-**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) starts `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. It also checks the redirect of unknown addresses and the carousel. Run `npm run build` before it; the first run needs the browser installed:
+**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) starts `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. It also checks the redirect of unknown addresses, the carousel, the phone masks, four pages at 320px, and the contrast of the text in an open modal, a popover and the guided tour in light and dark mode. Run `npm run build` before it; the first run needs the browser installed:
 
 ```bash
 npm run test:e2e:install    # once

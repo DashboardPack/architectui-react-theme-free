@@ -101,9 +101,10 @@ npm test -- --run  # green, apart from the tests of the demo named below
 
 These tests describe the demo and will fail once `DemoPages/` is gone:
 
+- `tests/demo.test.jsx` tests single demo pages (the phone masks). Delete it.
 - `tests/navigation.test.jsx` compares the menu, the README and the demo routes. Delete it, or point it at your own routes.
 - `tests/source.test.js` looks for the demo sections in the check of the chart libraries. Remove that `describe` block, or the line that counts the sections.
-- `e2e/routes.spec.js` (`npm run test:e2e`) opens 24 demo routes. Update the `routes` array at the top of the file and remove the tests below it.
+- `e2e/routes.spec.js` (`npm run test:e2e`) opens 24 demo routes. Put your own pages in the `routes` array at the top of the file and delete everything after the loop that opens them.
 
 ## Where `src/Layout/*` still knows about demos
 
@@ -149,7 +150,7 @@ src/
 - [ ] Replace `src/Layout/AppMain/index.jsx` routes with your own
 - [ ] Replace `src/Layout/AppNav/NavItems.jsx` menu with your own
 - [ ] Replace the demo content in `src/Layout/AppHeader/Components/UserBox.jsx`
-- [ ] Replace or delete `e2e/routes.spec.js` and `tests/navigation.test.jsx`, trim `tests/source.test.js`
+- [ ] Delete `tests/demo.test.jsx` and `tests/navigation.test.jsx`, trim `tests/source.test.js` and `e2e/routes.spec.js`
 - [ ] `npm run lint && npm run build` pass, and `npm start` opens without an error
 - [ ] Swap `public/favicon.ico` and `index.html` `<title>` / `<meta description>` for your brand
 
