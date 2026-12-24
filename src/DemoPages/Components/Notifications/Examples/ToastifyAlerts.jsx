@@ -1,4 +1,5 @@
 import React, { Component, Fragment } from 'react';
+import { createPortal } from 'react-dom';
 import { CSSTransition, TransitionGroup } from '../../../../utils/TransitionWrapper';
 import { Row, Col, Card, CardBody, Button, CardTitle, CardFooter } from 'reactstrap';
 
@@ -91,51 +92,46 @@ const Radio = ({ options, name, onChange, checked = false }) => {
   });
 };
 
+const types = ['default', 'success', 'error', 'info', 'warning'];
+
+const defaultState = {
+  position: 'top-right',
+  autoClose: 5000,
+  hideProgressBar: false,
+  newestOnTop: false,
+  closeOnClick: true,
+  pauseOnHover: true,
+  pauseOnFocusLoss: true,
+  draggable: true,
+  rtl: false,
+  transition: 'bounce',
+  type: 'success',
+  disableAutoClose: false,
+};
+
+// The template already has a toast container in src/Layout/AppMain. This page
+// adds its own, with an id, so that the options below apply to its toasts only.
+const CONTAINER_ID = 'toastify-configurator';
+
 class ToastifyAlerts extends Component {
-  state = ToastifyAlerts.getDefaultState();
+  state = defaultState;
 
-  static getDefaultState() {
-    return {
-      ...ToastContainer.defaultProps,
-      transition: 'bounce',
-      type: 'success',
-      disableAutoClose: false,
-    };
-  }
-
-  handleReset = () =>
-    this.setState({
-      ...ToastifyAlerts.getDefaultState(),
-    });
+  handleReset = () => this.setState(defaultState);
 
   clearAll = () => toast.dismiss();
 
   showToast = () =>
-    this.state.type === 'default'
-      ? toast('This is the default toaster notification box!')
-      : toast[this.state.type](
-          'This is a toaster screen notification with dummy color, position and extra texts!'
-        );
+    toast(
+      this.state.type === 'default'
+        ? 'This is the default toaster notification box!'
+        : 'This is a toaster screen notification with dummy color, position and extra texts!',
+      { type: this.state.type, containerId: CONTAINER_ID }
+    );
 
   handleAutoCloseDelay = (e) =>
     this.setState({
       autoClose: e.target.value > 0 ? parseInt(e.target.value, 10) : 1,
     });
-
-  isDefaultProps() {
-    return (
-      this.state.position === 'top-right' &&
-      this.state.autoClose === 5000 &&
-      !this.state.disableAutoClose &&
-      !this.state.hideProgressBar &&
-      !this.state.newestOnTop &&
-      !this.state.rtl &&
-      this.state.pauseOnFocusLoss &&
-      this.state.pauseOnHover &&
-      this.state.closeOnClick &&
-      this.state.draggable
-    );
-  }
 
   handleRadioOrSelect = (e) =>
     this.setState({
@@ -184,7 +180,7 @@ class ToastifyAlerts extends Component {
                           <h5>Color States</h5>
                           <div>
                             <Radio
-                              options={toast.TYPE}
+                              options={types}
                               name="type"
                               checked={this.state.type}
                               onChange={this.handleRadioOrSelect}
@@ -263,6 +259,22 @@ class ToastifyAlerts extends Component {
             </Row>
           </CSSTransition>
         </TransitionGroup>
+        {createPortal(
+          <ToastContainer
+            containerId={CONTAINER_ID}
+            position={this.state.position}
+            autoClose={this.state.disableAutoClose ? false : this.state.autoClose}
+            hideProgressBar={this.state.hideProgressBar}
+            newestOnTop={this.state.newestOnTop}
+            closeOnClick={this.state.closeOnClick}
+            pauseOnHover={this.state.pauseOnHover}
+            pauseOnFocusLoss={this.state.pauseOnFocusLoss}
+            rtl={this.state.rtl}
+            draggable={this.state.draggable}
+            transition={transitions[this.state.transition]}
+          />,
+          document.body
+        )}
       </Fragment>
     );
   }

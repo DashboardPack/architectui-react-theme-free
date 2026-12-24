@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { createPortal } from 'react-dom';
 import { Routes } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 
@@ -14,7 +15,8 @@ import demoRoutes from '../../DemoPages/routes';
 const AppMain = () => (
   <Fragment>
     <Routes>{demoRoutes()}</Routes>
-    <ToastContainer />
+    {/* Rendered into <body>: inside the page content the fixed header covers the toasts. */}
+    {createPortal(<ToastContainer />, document.body)}
   </Fragment>
 );
 
