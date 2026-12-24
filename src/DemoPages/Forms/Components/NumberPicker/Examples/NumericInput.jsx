@@ -40,7 +40,12 @@ export default function FormNumericInput() {
               <Card className="main-card mb-3">
                 <CardBody>
                   <CardTitle>Custom Format</CardTitle>
-                  <InputNumber precision={2} defaultValue={50.3} step={0.1} formatter={dollarFormat} />
+                  <InputNumber
+                    precision={2}
+                    defaultValue={50.3}
+                    step={0.1}
+                    formatter={dollarFormat}
+                  />
                 </CardBody>
               </Card>
             </Col>

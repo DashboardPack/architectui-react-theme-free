@@ -158,10 +158,7 @@ function GuidedToursInner() {
 
 export default function GuidedToursExample() {
   return (
-    <TourProvider
-      steps={tourConfig}
-      styles={{ popover: (base) => ({ ...base, borderRadius: 5 }) }}
-    >
+    <TourProvider steps={tourConfig} styles={{ popover: (base) => ({ ...base, borderRadius: 5 }) }}>
       <GuidedToursInner />
     </TourProvider>
   );

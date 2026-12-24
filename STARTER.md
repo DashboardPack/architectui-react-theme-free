@@ -17,19 +17,19 @@ Everything else is framework and is safe to keep.
 
 ## What each top-level folder does
 
-| Folder                  | Keep? | Purpose                                                     |
-| ----------------------- | ----- | ----------------------------------------------------------- |
-| `src/Layout/`           | ✅     | App shell (header, sidebar, footer, theme panel). **Keep.** |
-| `src/reducers/`         | ✅     | Redux `ThemeOptions` slice.                                 |
-| `src/config/`           | ✅     | Store setup + localStorage persistence helper.              |
-| `src/hooks/`            | ✅     | `useDarkModeSync`, `useInView`, any project hooks.          |
-| `src/components/`       | ✅     | Shared components (`ErrorBoundary`, `Loader`, `CircleProgress`). |
-| `src/utils/`            | ✅     | `TransitionWrapper`, `TabsWrapper`, `LoadingOverlay`.       |
-| `src/assets/`           | ✅     | SCSS entry, themes, icon fonts, images.                     |
-| `src/index.jsx`         | ✅     | App entry — mounts `<ErrorBoundary>`, `<Provider>`, `<HashRouter>`. |
-| `src/DemoPages/`        | ❌     | Every demo page and the route map that wires them. **Delete.** |
-| `public/fonts/`         | ✅     | Linearicons font files referenced from SCSS.                |
-| `public/favicon.ico`    | ✅     | Replace with your own favicon.                              |
+| Folder               | Keep? | Purpose                                                             |
+| -------------------- | ----- | ------------------------------------------------------------------- |
+| `src/Layout/`        | ✅    | App shell (header, sidebar, footer, theme panel). **Keep.**         |
+| `src/reducers/`      | ✅    | Redux `ThemeOptions` slice.                                         |
+| `src/config/`        | ✅    | Store setup + localStorage persistence helper.                      |
+| `src/hooks/`         | ✅    | `useDarkModeSync`, `useInView`, any project hooks.                  |
+| `src/components/`    | ✅    | Shared components (`ErrorBoundary`, `Loader`, `CircleProgress`).    |
+| `src/utils/`         | ✅    | `TransitionWrapper`, `TabsWrapper`, `LoadingOverlay`.               |
+| `src/assets/`        | ✅    | SCSS entry, themes, icon fonts, images.                             |
+| `src/index.jsx`      | ✅    | App entry — mounts `<ErrorBoundary>`, `<Provider>`, `<HashRouter>`. |
+| `src/DemoPages/`     | ❌    | Every demo page and the route map that wires them. **Delete.**      |
+| `public/fonts/`      | ✅    | Linearicons font files referenced from SCSS.                        |
+| `public/favicon.ico` | ✅    | Replace with your own favicon.                                      |
 
 ## After `rm -rf src/DemoPages/`
 

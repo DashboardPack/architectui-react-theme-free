@@ -1,4 +1,3 @@
- 
 const options = [
   {
     name: 'Alabama',

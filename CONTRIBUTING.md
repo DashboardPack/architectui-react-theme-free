@@ -38,10 +38,10 @@ No extra flags are needed. The `overrides` block in [package.json](package.json)
 
 Copy [.env.example](.env.example) to `.env.local` and tweak values as needed. Supported keys:
 
-| Key           | Default | Effect                                  |
-| ------------- | ------- | --------------------------------------- |
-| `VITE_PORT`   | `3001`  | Dev server port.                        |
-| `VITE_BASE`   | `./`    | Public base path used by the build.     |
+| Key         | Default | Effect                              |
+| ----------- | ------- | ----------------------------------- |
+| `VITE_PORT` | `3001`  | Dev server port.                    |
+| `VITE_BASE` | `./`    | Public base path used by the build. |
 
 ## Project Layout
 

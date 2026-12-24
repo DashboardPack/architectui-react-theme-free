@@ -6,10 +6,7 @@ import { library } from '@fortawesome/fontawesome-svg-core';
 // Importing `fab` pulls every brand icon (~500) into the bundle. Only the
 // two brand icons actually rendered on this demo page are needed, so import
 // them individually.
-import {
-  faFontAwesome,
-  faInternetExplorer,
-} from '@fortawesome/free-brands-svg-icons';
+import { faFontAwesome, faInternetExplorer } from '@fortawesome/free-brands-svg-icons';
 import {
   faCoffee,
   faCog,

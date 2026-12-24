@@ -59,8 +59,8 @@ for (const route of routes) {
     // Third-party widgets sometimes log benign warnings as errors; treat those
     // as soft failures. Hard-fail on anything referencing our own source, on
     // "Element type is invalid" React errors, and on uncaught page errors.
-    const hardErrors = errors.filter(
-      (e) => /Element type is invalid|Cannot read|is not a (constructor|function)|ChunkLoadError/i.test(e)
+    const hardErrors = errors.filter((e) =>
+      /Element type is invalid|Cannot read|is not a (constructor|function)|ChunkLoadError/i.test(e)
     );
     expect(pageErrors, `Page errors: ${pageErrors.join('\n')}`).toHaveLength(0);
     expect(hardErrors, `Hard console errors: ${hardErrors.join('\n')}`).toHaveLength(0);

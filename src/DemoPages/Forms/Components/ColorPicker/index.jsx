@@ -34,9 +34,7 @@ const palette = [
   '#FFFFFF',
 ];
 
-const Centered = ({ children }) => (
-  <div className="d-flex justify-content-center">{children}</div>
-);
+const Centered = ({ children }) => <div className="d-flex justify-content-center">{children}</div>;
 
 export default function FormColorPicker() {
   const [hsva, setHsva] = useState({ h: 214, s: 60, v: 85, a: 1 });
