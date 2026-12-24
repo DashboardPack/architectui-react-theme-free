@@ -356,25 +356,27 @@ export default class CRMDashboard1 extends Component {
                             </div>
                           </div>
                           <div className="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
-                            <ResponsiveContainer height="100%">
-                              <AreaChart
-                                data={data55}
-                                margin={{
-                                  top: -10,
-                                  right: 0,
-                                  left: 0,
-                                  bottom: 0,
-                                }}
-                              >
-                                <Tooltip />
-                                <Area
-                                  type="monotoneX"
-                                  dataKey="uv"
-                                  strokeWidth={0}
-                                  fill="#30b1ff"
-                                />
-                              </AreaChart>
-                            </ResponsiveContainer>
+                            {this.state.activeTab2 === '111' && (
+                              <ResponsiveContainer height="100%">
+                                <AreaChart
+                                  data={data55}
+                                  margin={{
+                                    top: -10,
+                                    right: 0,
+                                    left: 0,
+                                    bottom: 0,
+                                  }}
+                                >
+                                  <Tooltip />
+                                  <Area
+                                    type="monotoneX"
+                                    dataKey="uv"
+                                    strokeWidth={0}
+                                    fill="#30b1ff"
+                                  />
+                                </AreaChart>
+                              </ResponsiveContainer>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -590,24 +592,26 @@ export default class CRMDashboard1 extends Component {
                             </div>
                           </div>
                           <div className="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
-                            <ResponsiveContainer height="100%">
-                              <LineChart
-                                data={data55}
-                                margin={{
-                                  top: 5,
-                                  right: 10,
-                                  left: 10,
-                                  bottom: 0,
-                                }}
-                              >
-                                <Line
-                                  type="monotone"
-                                  dataKey="pv"
-                                  stroke="#3ac47d"
-                                  strokeWidth={3}
-                                />
-                              </LineChart>
-                            </ResponsiveContainer>
+                            {this.state.activeTab2 === '222' && (
+                              <ResponsiveContainer height="100%">
+                                <LineChart
+                                  data={data55}
+                                  margin={{
+                                    top: 5,
+                                    right: 10,
+                                    left: 10,
+                                    bottom: 0,
+                                  }}
+                                >
+                                  <Line
+                                    type="monotone"
+                                    dataKey="pv"
+                                    stroke="#3ac47d"
+                                    strokeWidth={3}
+                                  />
+                                </LineChart>
+                              </ResponsiveContainer>
+                            )}
                           </div>
                         </div>
                       </div>
