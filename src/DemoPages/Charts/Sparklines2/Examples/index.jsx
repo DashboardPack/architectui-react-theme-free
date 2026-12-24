@@ -393,7 +393,7 @@ class ChartsSparklines2 extends React.Component {
                           <Tooltip />
                           <Legend />
                           <Area type="monotone" dataKey="amt" fill="#fece78" stroke="#fece78" />
-                          <Bar dataKey="pv" barSize={20} fill="#413ea0" />
+                          <Bar dataKey="pv" barSize={20} fill="#545cd8" />
                           <Line type="monotone" dataKey="uv" stroke="#ff7300" />
                         </ComposedChart>
                       </ResponsiveContainer>

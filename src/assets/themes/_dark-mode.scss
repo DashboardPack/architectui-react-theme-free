@@ -122,8 +122,10 @@ $dark-link: tint-color($primary, 45%);
     color: $dark-text-soft;
   }
 
+  // Not on a colored background: the text color is chosen for it
+  .text-dark:not([class*='bg-'], [class*='bg-'] *, .icon-wrapper-bg.opacity-10 ~ *),
   .card .widget-numbers.text-dark,
-  .card .widget-title {
+  .card:not([class*='bg-']) .widget-title {
     color: $dark-text !important;
   }
 
@@ -146,11 +148,13 @@ $dark-link: tint-color($primary, 45%);
 
   .btn-outline-focus {
     --bs-btn-color: #{tint-color($focus, 55%)};
+    --bs-btn-disabled-color: #{tint-color($focus, 55%)};
     --bs-btn-border-color: #{tint-color($focus, 25%)};
   }
 
   .btn-outline-dark {
     --bs-btn-color: #{$dark-text};
+    --bs-btn-disabled-color: #{$dark-text};
     --bs-btn-border-color: #{$gray-600};
   }
 
@@ -335,6 +339,19 @@ $dark-link: tint-color($primary, 45%);
   }
 
   // Calendar
+
+  .icon-wrapper.border-light {
+    border-color: $dark-border !important;
+  }
+
+  .font-icon-wrapper {
+    border-color: $dark-border;
+
+    &:hover {
+      color: $dark-link;
+      background: $dark-hover;
+    }
+  }
 
   .rbc-toolbar button {
     color: $dark-text;
