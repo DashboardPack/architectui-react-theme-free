@@ -160,7 +160,7 @@ $table-cell-padding-sm: 0.3rem;
 $popover-max-width: 320px;
 $popover-box-shadow: $box-shadow-default;
 $popover-border-color: $card-border-color;
-$popover-header-bg: $white;
+$popover-header-bg: var(--bs-body-bg);
 
 // Color Modifiers
 

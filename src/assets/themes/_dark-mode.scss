@@ -152,6 +152,20 @@ $dark-link: tint-color($primary, 45%);
     --bs-btn-border-color: #{tint-color($focus, 25%)};
   }
 
+  .btn-outline-secondary {
+    --bs-btn-color: #{$dark-text-soft};
+    --bs-btn-disabled-color: #{$dark-text-soft};
+  }
+
+  .btn-outline-danger {
+    --bs-btn-color: #{tint-color($danger, 40%)};
+    --bs-btn-disabled-color: #{tint-color($danger, 40%)};
+  }
+
+  .btn-transition:not(:hover, :active, .active) {
+    color: $dark-text-soft;
+  }
+
   .btn-outline-dark {
     --bs-btn-color: #{$dark-text};
     --bs-btn-disabled-color: #{$dark-text};
@@ -329,6 +343,15 @@ $dark-link: tint-color($primary, 45%);
     }
   }
 
+  .rbt-token:not(.rbt-token-active) {
+    color: $dark-link;
+    background: $dark-hover;
+  }
+
+  .rbt-input-hint {
+    color: $dark-text-soft !important;
+  }
+
   .rc-slider-mark-text-active,
   .rc-slider-mark-text-active strong {
     color: $dark-text;
@@ -394,6 +417,28 @@ $dark-link: tint-color($primary, 45%);
   .rbc-overlay {
     background: $dark-surface;
     border-color: $dark-border;
+  }
+
+  // Menus, settings panel and chart tooltips
+
+  .nav-item-header {
+    color: $dark-text-soft;
+  }
+
+  .dropdown-header,
+  .theme-settings__inner .list-group-item h5 {
+    color: $dark-link;
+  }
+
+  // `bg-link` has no color of its own
+  .dropdown-menu-header-inner.bg-link .text-dark {
+    color: $dark-text !important;
+  }
+
+  // Recharts sets its colors inline
+  .recharts-default-tooltip {
+    background: $dark-surface !important;
+    border-color: $dark-border !important;
   }
 
   // Text on photos and dark slides stays light
