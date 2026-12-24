@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 // Form Elements
@@ -32,6 +32,7 @@ const Forms = () => (
         <Route path="wysiwyg-editor" element={<FormComponentsWysiwygEditor />} />
         <Route path="clipboard" element={<FormComponentsClipboard />} />
         <Route path="input-mask" element={<FormComponentsInputMask />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

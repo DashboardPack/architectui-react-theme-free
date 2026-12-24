@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 const Buttons = lazy(() => import('./Button/Icons'));
@@ -37,6 +37,7 @@ const Elements = () => (
         <Route path="timelines" element={<Timeline />} />
         <Route path="visibility-sensor" element={<ScreenVisibility />} />
         <Route path="loaders" element={<Loaders />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>
