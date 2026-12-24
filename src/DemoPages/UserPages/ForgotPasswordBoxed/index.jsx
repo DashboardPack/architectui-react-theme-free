@@ -21,7 +21,7 @@ const ForgotPasswordBoxed = () => (
               <div className="modal-body">
                 <div>
                   <Form>
-                    <Row form>
+                    <Row>
                       <Col md={12}>
                         <FormGroup>
                           <Label for="exampleEmail">Email</Label>

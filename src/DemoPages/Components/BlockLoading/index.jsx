@@ -788,7 +788,11 @@ class BlockLoadingExample extends Component {
                     spinner={<Loader color="#fff" active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 card-tabs text-white card-border" color="focus">
-                      <Tabs tabsWrapperClass="card-header" {...this.state} />
+                      <Tabs
+                        tabsWrapperClass="card-header"
+                        items={this.state.items}
+                        selectedTabKey={this.state.selectedTabKey}
+                      />
                     </Card>
                   </LoadingOverlay>
                   <LoadingOverlay
@@ -804,7 +808,11 @@ class BlockLoadingExample extends Component {
                     loader={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 card-tabs">
-                      <Tabs tabsWrapperClass="card-header" {...this.state} />
+                      <Tabs
+                        tabsWrapperClass="card-header"
+                        items={this.state.items}
+                        selectedTabKey={this.state.selectedTabKey}
+                      />
                     </Card>
                   </LoadingOverlay>
                 </Col>

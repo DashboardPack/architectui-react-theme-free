@@ -24,7 +24,7 @@ class FormDropdownSelectBasic extends React.Component {
                 <Card className="main-card mb-3">
                   <CardBody>
                     <CardTitle>Basic</CardTitle>
-                    <Row form>
+                    <Row>
                       <Col md={12}>
                         <DropdownList
                           data={colors}

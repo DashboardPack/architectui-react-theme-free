@@ -12,17 +12,15 @@ const RegisterBoxed = () => (
           <div className="modal-dialog w-100">
             <div className="modal-content">
               <div className="modal-body">
-                <h5 className="modal-title">
-                  <h4 className="mt-2">
-                    <div>Welcome,</div>
-                    <span>
-                      It only takes a <span className="text-success">few seconds</span> to create
-                      your account
-                    </span>
-                  </h4>
-                </h5>
+                <h4 className="modal-title mt-2">
+                  <div>Welcome,</div>
+                  <span>
+                    It only takes a <span className="text-success">few seconds</span> to create your
+                    account
+                  </span>
+                </h4>
                 <Row className="divider" />
-                <Row form>
+                <Row>
                   <Col md={12}>
                     <FormGroup>
                       <Input

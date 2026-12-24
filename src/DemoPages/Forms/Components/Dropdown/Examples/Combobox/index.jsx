@@ -66,7 +66,7 @@ class FormComboboxExample extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Dropdown</CardTitle>
-                      <Row form>
+                      <Row>
                         <Col md={12}>
                           <Combobox
                             data={people}
@@ -119,7 +119,7 @@ class FormComboboxExample extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>DropUp</CardTitle>
-                      <Row form>
+                      <Row>
                         <Col md={12}>
                           <Combobox data={['Orange', 'Red', 'Blue', 'Purple']} />
                         </Col>

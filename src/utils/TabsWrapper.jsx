@@ -59,6 +59,7 @@ export const Tabs = ({
           }
           .tabs-nav {
             display: flex;
+            flex-wrap: wrap;
             position: relative;
           }
           .tab-button {

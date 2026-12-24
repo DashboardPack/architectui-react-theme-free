@@ -1,7 +1,7 @@
 import styled from 'styled-components';
-import { themeColors } from './settings';
+import { styleProps, themeColors } from './settings';
 
-export default styled.p`
+export default styled.p.withConfig(styleProps('color', 'size'))`
   margin: 0;
   color: ${(props) =>
     props.color

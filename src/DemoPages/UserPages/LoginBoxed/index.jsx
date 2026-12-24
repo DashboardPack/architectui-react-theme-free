@@ -18,7 +18,7 @@ const LoginBoxed = () => (
                   </h4>
                 </div>
                 <Form>
-                  <Row form>
+                  <Row>
                     <Col md={12}>
                       <FormGroup>
                         <Input

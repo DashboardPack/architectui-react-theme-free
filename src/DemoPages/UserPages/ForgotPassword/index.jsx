@@ -90,7 +90,7 @@ export default class ForgotPassword extends Component {
                 </h4>
                 <div>
                   <Form>
-                    <Row form>
+                    <Row>
                       <Col md={12}>
                         <FormGroup>
                           <Label for="exampleEmail">Email</Label>

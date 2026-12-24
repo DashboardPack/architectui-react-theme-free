@@ -51,16 +51,21 @@ class ChartsSparklines1 extends React.Component {
   constructor(props) {
     super(props);
     this.state = { data: [] };
-    setInterval(
+  }
+
+  componentDidMount() {
+    // The live charts show at most 20 points, so older ones can go
+    this.interval = setInterval(
       () =>
-        this.setState({
-          data: this.state.data.concat([boxMullerRandom()]),
-        }),
+        this.setState(({ data }) => ({
+          data: [...data.slice(-19), boxMullerRandom()],
+        })),
       200
     );
   }
-  componeDidMount() {
-    clearInterval(this.timeout);
+
+  componentWillUnmount() {
+    clearInterval(this.interval);
   }
 
   render() {

@@ -211,7 +211,7 @@ export default class AnalyticsDashboard1 extends Component {
           <Card className="mb-3">
             <CardHeader className="card-header-tab z-index-6">
               <div className="card-header-title font-size-lg text-capitalize fw-normal">
-                <i className="header-icon lnr-charts icon-gradient bg-happy-green"> </i>
+                <i className="header-icon lnr-chart-bars icon-gradient bg-happy-green"> </i>
                 Portfolio Performance
               </div>
               <div className="btn-actions-pane-right text-capitalize">
