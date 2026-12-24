@@ -51,8 +51,8 @@
   font-weight: bold;
   font-size: 90%;
   min-height: 0;
-  flex: 1 0;
-  flex-basis: auto !important;
+  flex: 1 1 0;
+  min-width: 0;
 
   > a {
     &,
@@ -79,3 +79,25 @@
 @import 'scss/month';
 @import 'scss/agenda';
 @import 'scss/time-grid';
+
+// Phones: a column of the Week view is narrower than "23 Wed", so the number
+// and the day stand on two lines.
+@include media-breakpoint-down(sm) {
+  .rbc-time-header .rbc-header:not(:only-child) {
+    white-space: normal;
+    padding: 0;
+
+    > * {
+      display: inline-block;
+      width: min-content;
+    }
+  }
+}
+
+// Below 360px the four view buttons are wider than the card
+@media (max-width: 359.98px) {
+  .rbc-toolbar button {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+}

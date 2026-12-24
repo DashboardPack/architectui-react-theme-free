@@ -69,6 +69,7 @@
 
           & > .metismenu-item > .metismenu-link {
             height: 0;
+            visibility: hidden;
           }
         }
 
@@ -80,7 +81,9 @@
       }
     }
 
-    &:hover {
+    // Opened by the pointer on desktops and by the menu button on phones
+    @at-root .closed-sidebar .app-sidebar:hover,
+      .closed-sidebar.sidebar-mobile-open .app-sidebar {
       flex: 0 0 $app-sidebar-width !important;
       width: $app-sidebar-width !important;
 
@@ -132,6 +135,7 @@
             & > .metismenu-item > .metismenu-link {
               height: 2.3em;
               padding-left: 35px;
+              visibility: visible;
             }
           }
 

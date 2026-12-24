@@ -47,11 +47,17 @@ $theme-options-width: 500px;
     width: $theme-options-width;
     height: 100vh;
     padding: 0;
+    visibility: hidden; // keeps the closed panel out of the tab order
+    transition: visibility 0.2s;
   }
 
   &.settings-open {
     transform: translate(0);
     right: 0;
+
+    .theme-settings__inner {
+      visibility: visible;
+    }
   }
 
   .theme-settings-swatches {

@@ -1,3 +1,10 @@
+// The sidebar menu, one array per heading in VerticalNavWrapper.jsx. An entry has
+//   label    the text
+//   icon     icon class, for entries of the first level
+//   to       address of the page, or a full URL together with `external: true`
+//   content  entries of a group: [{ label, to }]
+//   badge    small text behind the label (optional)
+
 export const UpgradeNav = [
   {
     icon: 'pe-7s-diamond',

@@ -20,6 +20,11 @@
     position: relative;
   }
 
+  // The links of a closed group must not take the keyboard focus
+  .metismenu-container .metismenu-container:not(.visible) {
+    visibility: hidden;
+  }
+
   .metismenu-container {
     list-style: none;
     text-align: left;

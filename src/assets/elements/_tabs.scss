@@ -135,6 +135,8 @@
 
       &.RRT__tab--selected {
         color: $white;
+        background: $primary;
+        @include border-radius(50px);
 
         &:hover {
           color: $white;
@@ -360,6 +362,12 @@
 
   .RRT__tab--selected {
     color: $white;
+    background: $primary;
+    @include border-radius($border-radius);
+
+    &:hover {
+      color: $white;
+    }
   }
 
   .RRT__inkbar {

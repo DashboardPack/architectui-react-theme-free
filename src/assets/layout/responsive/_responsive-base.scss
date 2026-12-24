@@ -24,6 +24,7 @@
     flex: 0 0 $app-sidebar-width !important;
     width: $app-sidebar-width !important;
     transform: translateX(-$app-sidebar-width);
+    visibility: hidden; // keeps the closed menu out of the tab order
 
     .app-header__logo {
       display: none;
@@ -33,6 +34,7 @@
   .sidebar-mobile-open {
     .app-sidebar {
       transform: translateX(0);
+      visibility: visible;
 
       .app-sidebar__inner {
         .app-sidebar__heading {

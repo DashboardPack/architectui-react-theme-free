@@ -5,8 +5,18 @@ import { setEnableMobileMenu } from '../../reducers/ThemeOptions';
 import { UpgradeNav, MainNav, ComponentsNav, FormsNav, WidgetsNav, ChartsNav } from './NavItems';
 
 const SubMenu = ({ item, toggleMobileSidebar }) => {
-  const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
   const location = useLocation();
+  const hasSubmenu = item.content && item.content.length > 0;
+  const hasActiveChild = hasSubmenu && item.content.some((child) => child.to === location.pathname);
+
+  // The group of the current page starts open, and opens when you get there by
+  // another link. Setting state during render is React's pattern for this.
+  const [isSubMenuOpen, setIsSubMenuOpen] = useState(hasActiveChild);
+  const [prevActiveChild, setPrevActiveChild] = useState(hasActiveChild);
+  if (hasActiveChild !== prevActiveChild) {
+    setPrevActiveChild(hasActiveChild);
+    if (hasActiveChild) setIsSubMenuOpen(true);
+  }
 
   const toggleSubMenu = (e) => {
     if (!item.to || item.content) {
@@ -18,12 +28,8 @@ const SubMenu = ({ item, toggleMobileSidebar }) => {
     }
   };
 
-  const hasSubmenu = item.content && item.content.length > 0;
-
   // Determine if the parent or any child is active
-  const isActive =
-    location.pathname === item.to ||
-    (hasSubmenu && item.content.some((child) => child.to === location.pathname));
+  const isActive = location.pathname === item.to || hasActiveChild;
 
   const LinkComponent = item.external ? 'a' : Link;
   const linkProps = item.external
@@ -36,6 +42,7 @@ const SubMenu = ({ item, toggleMobileSidebar }) => {
         {...linkProps}
         className={`metismenu-link ${isActive ? 'active' : ''}`}
         onClick={toggleSubMenu}
+        aria-expanded={hasSubmenu ? isSubMenuOpen : undefined}
       >
         <i className={`metismenu-icon ${item.icon}`} />
         <span className="metismenu-link-title">{item.label}</span>
