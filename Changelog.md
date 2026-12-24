@@ -12,7 +12,7 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 
 ### Added
 
-- **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, calendar, mailbox, chat and the settings panel.
+- **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, progress circles, icons, calendar, mailbox, chat and the settings panel.
 - **`SimpleCarousel`**, a small carousel with Bootstrap's markup.
 - **Unknown addresses go to the start page.** They used to show an empty page.
 - **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. CI also checks the formatting.
@@ -40,8 +40,11 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 - **Login, Register and Forgot Password (boxed)**: the white box, its spacing and the footer with the button were missing.
 - **Notifications** appeared behind the header. The Toastify example offers all its types again, and every option in it has an effect.
 - **Calendar**: in the Week and Day views the day names stood beside the wrong columns and events were drawn outside theirs. The headings fit on phones.
-- **Phones**: the lists of Mailbox, Chat and FAQ Section open above the content at full width. The tab bars on four Buttons pages, Icons and Dashboard Boxes wrap instead of making the page scroll sideways.
-- **Tabs**: the selected tab was white on white on the Sales dashboard and in the animated tabs example.
+- **Input mask**: typing the country code along with the number doubled it (`+491234567` became `+49 49 123 45`).
+- **Loading indicators**: every animation gets the number of parts it is made for. `square-spin` covered its neighbours, and three others were drawn several times.
+- **Slideshow with text on images**: on phones the text was squeezed into a 38px column and broken into pieces of words.
+- **Phones**: the lists of Mailbox, Chat and FAQ Section open above the content at full width. The tab bars on four Buttons pages, Icons and Dashboard Boxes wrap instead of making the page scroll sideways. No page scrolls sideways at 320px either, nor on tablets, where Navigation Menus, Shadow Buttons, the CRM dashboard and Minimal dashboard 1 did.
+- **Tabs**: the tab bars at the top of 26 pages did not mark the open tab until you clicked one, and `defaultActiveKey` had no effect. The selected tab was white on white on the Sales dashboard and in the animated tabs example.
 - **Sidebar**: the group of the current page is open after loading, and in icon-only mode the menu opens properly on hover.
 - **Keyboard and screen readers**: Tab no longer stops in the closed settings panel, in closed menu groups or in the closed phone menu, and menu groups report whether they are open.
 - **Dropdown entries** on Navigation Menus, Chat and Mailbox threw an error when clicked.
@@ -57,8 +60,8 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 
 ### Verification
 
-- `npm run lint` 0 errors, 37 unit tests, 28 Playwright tests, production build.
-- All 70 demo pages loaded in Chromium from the production build at 1440px and 390px, in light and dark mode: zero console errors, no horizontal overflow.
+- `npm run lint` 0 errors, 79 unit tests, 35 Playwright tests, production build.
+- All 70 demo pages loaded in Chromium from the production build at 1440px and 390px, in light and dark mode: zero console errors. No horizontal overflow at 1440, 1200, 992, 768, 390 and 320px.
 - The app you get by following STARTER.md was built, and opened in the dev server.
 - `npm audit`: 0 vulnerabilities.
 
