@@ -168,27 +168,52 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
       target: 'es2020',
       chunkSizeWarningLimit: 600,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks: (id) => {
-            if (!id.includes('node_modules')) return;
-            if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id))
-              return 'vendor-react';
-            if (/[\\/]node_modules[\\/](@reduxjs|redux|react-redux|immer|reselect)[\\/]/.test(id))
-              return 'vendor-redux';
-            if (/[\\/]node_modules[\\/](reactstrap|react-bootstrap|bootstrap|@restart)[\\/]/.test(id))
-              return 'vendor-bootstrap';
-            if (/[\\/]node_modules[\\/]@fortawesome[\\/]/.test(id)) return 'vendor-fontawesome';
-            if (/[\\/]node_modules[\\/](chart\.js|react-chartjs-2|chartjs-plugin-zoom|hammerjs)[\\/]/.test(id))
-              return 'vendor-chartjs';
-            if (/[\\/]node_modules[\\/]recharts[\\/]/.test(id)) return 'vendor-recharts';
-            if (/[\\/]node_modules[\\/](leaflet|react-leaflet)[\\/]/.test(id)) return 'vendor-leaflet';
-            if (/[\\/]node_modules[\\/](d3|d3-[^\\/]+)[\\/]/.test(id)) return 'vendor-d3';
-            if (/[\\/]node_modules[\\/](moment|date-fns|date-arithmetic)[\\/]/.test(id))
-              return 'vendor-dates';
-            if (/[\\/]node_modules[\\/](framer-motion|react-animations)[\\/]/.test(id))
-              return 'vendor-motion';
-            if (/[\\/]node_modules[\\/]styled-components[\\/]/.test(id)) return 'vendor-styled';
+          codeSplitting: {
+            // By default Rolldown also moves everything a matched module imports
+            // into its group. The chart libraries import React and Redux, which
+            // every page needs, so every page would load both chart chunks.
+            includeDependenciesRecursively: false,
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+              },
+              {
+                name: 'vendor-redux',
+                test: /[\\/]node_modules[\\/](@reduxjs|redux|react-redux|immer|reselect)[\\/]/,
+              },
+              {
+                name: 'vendor-bootstrap',
+                test: /[\\/]node_modules[\\/](reactstrap|react-bootstrap|bootstrap|@restart)[\\/]/,
+              },
+              { name: 'vendor-fontawesome', test: /[\\/]node_modules[\\/]@fortawesome[\\/]/ },
+              {
+                name: 'vendor-chartjs',
+                test: /[\\/]node_modules[\\/](chart\.js|@kurkle|react-chartjs-2|chartjs-plugin-zoom)[\\/]/,
+              },
+              // es-toolkit stays out: the layout uses it too (react-resize-detector)
+              {
+                name: 'vendor-recharts',
+                test: /[\\/]node_modules[\\/](recharts|victory-vendor|tiny-invariant|decimal\.js-light)[\\/]/,
+              },
+              {
+                name: 'vendor-leaflet',
+                test: /[\\/]node_modules[\\/](leaflet|react-leaflet|@react-leaflet)[\\/]/,
+              },
+              // Used by Recharts and by the vector maps
+              { name: 'vendor-d3', test: /[\\/]node_modules[\\/](d3-[^\\/]+|internmap)[\\/]/ },
+              {
+                name: 'vendor-dates',
+                test: /[\\/]node_modules[\\/](date-fns|date-arithmetic)[\\/]/,
+              },
+              {
+                name: 'vendor-motion',
+                test: /[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
+              },
+              { name: 'vendor-styled', test: /[\\/]node_modules[\\/]styled-components[\\/]/ },
+            ],
           },
         },
       },
