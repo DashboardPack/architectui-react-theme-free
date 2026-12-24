@@ -273,7 +273,11 @@ $dark-link: tint-color($primary, 45%);
     background: url('../../assets/utils/images/logo.png');
   }
 
-  // Data tables
+  // Tables
+
+  .table {
+    --bs-table-hover-bg: #{$dark-hover};
+  }
 
   .rdt_Table,
   .rdt_TableHeadRow,
@@ -425,6 +429,15 @@ $dark-link: tint-color($primary, 45%);
     color: $dark-text-soft;
   }
 
+  .dropdown-menu {
+    --bs-dropdown-link-hover-bg: #{$dark-hover};
+  }
+
+  .nav-link:hover {
+    color: $dark-text;
+  }
+
+  .dropdown-menu-hover-link .dropdown-item:hover,
   .dropdown-header,
   .theme-settings__inner .list-group-item h5 {
     color: $dark-link;

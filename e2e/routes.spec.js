@@ -129,7 +129,11 @@ async function expectReadable(elements, atLeast = 1) {
       return found.flatMap((element) => {
         const layers = [];
         for (let node = element; node; node = node.parentElement) {
-          layers.unshift(rgba(getComputedStyle(node).backgroundColor));
+          const { backgroundColor, boxShadow } = getComputedStyle(node);
+          // Bootstrap colors table cells with an inset shadow on top of the background
+          const cover = boxShadow.match(/^(.+?\)) .*9999px inset/);
+          if (cover) layers.unshift(rgba(cover[1]));
+          layers.unshift(rgba(backgroundColor));
         }
         const back = layers.reduce((below, layer) => over(layer, below), [255, 255, 255]);
         const style = getComputedStyle(element);
@@ -169,6 +173,20 @@ for (const mode of ['light', 'dark']) {
       await page.goto('/#/components/tooltips-popovers', { waitUntil: 'networkidle' });
       await page.locator('#Popover-1').click();
       await expectReadable(page.locator('.popover-header, .popover-body'));
+    });
+
+    test('menu entries and table rows can be read under the mouse', async ({ page }) => {
+      await page.goto('/#/tables/regular-tables', { waitUntil: 'networkidle' });
+      await page.locator('.table-hover tbody td').first().hover();
+      await expectReadable(page.locator('.table-hover tbody tr:hover td'));
+      await page.locator('.header-btn-lg [aria-haspopup]').first().click();
+      const menu = page.locator('.dropdown-menu.show');
+      await menu.getByText('Recover Password').hover();
+      await expectReadable(menu.locator('.nav-link:hover'));
+      await page.goto('/#/forms/typeahead', { waitUntil: 'networkidle' });
+      await page.locator('.rbt-input-main').first().click();
+      await page.locator('.rbt-menu a').nth(1).hover();
+      await expectReadable(page.locator('.rbt-menu a:hover'));
     });
 
     test('every step of the guided tour can be read', async ({ page }) => {
