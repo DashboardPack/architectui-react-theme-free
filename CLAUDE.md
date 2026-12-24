@@ -58,7 +58,7 @@ This template predates React 19 and pulls in many older libraries. Several mecha
 ## Testing
 
 - **Unit/component** (Vitest + React Testing Library): tests of one module are colocated as `*.test.jsx`; checks across the template (menu links, imports, forms, color schemes) are in `tests/`; `tests/demo.test.jsx` holds the ones that import a demo page. Shared setup (jest-dom matchers, RTL cleanup, `matchMedia`/`ResizeObserver`/`localStorage` shims) is in `vitest.setup.js`; config in `vitest.config.js`.
-- **E2E** (Playwright, `e2e/routes.spec.js`): walks 24 demo routes against `npm run preview`, checks the redirect of unknown addresses, the carousel, the phone masks, the contrast of progress circles, a modal, a popover and the guided tour in light and dark mode, and four pages at 320px, and fails on any uncaught page error or "Element type is invalid" / "not a constructor" console error — this is the guard for the React 19 interop hacks above. Update the `routes` array there if you change the route map.
+- **E2E** (Playwright, `e2e/routes.spec.js`): walks 24 demo routes against `npm run preview`, checks the redirect of unknown addresses, the carousel, the phone masks, the contrast of progress circles, a modal, a popover, the guided tour and hovered menu entries and table rows in light and dark mode, and four pages at 320px, and fails on any uncaught page error or "Element type is invalid" / "not a constructor" console error — this is the guard for the React 19 interop hacks above. Update the `routes` array there if you change the route map.
 
 ## Conventions
 

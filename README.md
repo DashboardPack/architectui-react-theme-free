@@ -226,7 +226,7 @@ npm run test:coverage # v8 coverage report under coverage/
 
 Shared setup (matchers, RTL cleanup, `matchMedia` / `ResizeObserver` / `localStorage` shims) is in [vitest.setup.js](vitest.setup.js); config is in [vitest.config.js](vitest.config.js).
 
-**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) starts `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. It also checks the redirect of unknown addresses, the carousel, the phone masks, four pages at 320px, and the contrast of the text in an open modal, a popover and the guided tour in light and dark mode. Run `npm run build` before it; the first run needs the browser installed:
+**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) starts `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. It also checks the redirect of unknown addresses, the carousel, the phone masks, four pages at 320px, and the contrast of the text in overlays and hovered menu entries and table rows in light and dark mode. Run `npm run build` before it; the first run needs the browser installed:
 
 ```bash
 npm run test:e2e:install    # once

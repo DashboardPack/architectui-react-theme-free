@@ -15,7 +15,7 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 - **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, progress circles, icons, calendar, mailbox, chat, modals, popovers, menus, typeahead tokens, chart tooltips and the settings panel. Toastify notifications, Sweet Alerts and map popups stay light boxes with dark text.
 - **`SimpleCarousel`**, a small carousel with Bootstrap's markup.
 - **Unknown addresses go to the start page.** They used to show an empty page.
-- **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. The Playwright tests measure the text contrast in an open modal, a popover and the guided tour in light and dark mode. CI also checks the formatting.
+- **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. The Playwright tests measure the text contrast in an open modal, a popover, the guided tour, and menu entries and table rows under the mouse, in light and dark mode. CI also checks the formatting.
 - **The README lists the pages that have no entry in the sidebar.**
 
 ### Changed
@@ -62,7 +62,7 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 
 ### Verification
 
-- `npm run lint` 0 errors, 79 unit tests, 42 Playwright tests, production build.
+- `npm run lint` 0 errors, 79 unit tests, 44 Playwright tests, production build.
 - All 70 demo pages loaded in Chromium from the production build at 1440px and 390px, in light and dark mode: zero console errors. No horizontal overflow at 1440, 1200, 992, 768, 390 and 320px.
 - Modals, popovers, tooltips, menus, guided tour, block loading, notifications, typeahead, chart tooltips, map popups and the settings panel opened in light and dark mode.
 - STARTER.md followed to the end: lint, unit tests, build, dev server and Playwright tests pass.
