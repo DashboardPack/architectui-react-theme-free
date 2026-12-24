@@ -16,10 +16,13 @@ This template offers clean, responsive design with a comprehensive set of UI com
 
 Smaller page loads, dependency refresh and fixes — see [Changelog.md](Changelog.md) for the full detail.
 
-- **About 36% less JavaScript on every page** (560 kB → 360 kB gzipped): the chart libraries load only on the pages that use them.
+- **The JavaScript shared by all pages is about 36% smaller** (560 kB → 360 kB gzipped): pages without charts no longer download the chart libraries.
 - **Plain `npm install` works**, without `--legacy-peer-deps`.
 - **Needs Node.js 22.22.2+, 24.15+ or 26+.**
-- **Fixed**: an empty chart on Content Boxes, tab bars that made four Buttons pages and two others scroll sideways on phones, blank icons, and the React errors in the development console.
+- **Dark mode covers the whole template**: header, sidebar, footer, tables, calendar, mailbox and chat follow it. New visitors start in light mode; choose Auto or Dark in the settings panel.
+- **All 9 color schemes compile again.**
+- **Fixed**: the Bootstrap carousel crashed its page, forms put the typed text in the page address, notifications were hidden behind the header, the Week view of the calendar was broken, and the lists of Mailbox, Chat and FAQ were unusable on phones.
+- **Removed**: the Tree View page, form examples that no page showed, and packages that only they used. ⚠️ If your project uses one of them, see the changelog.
 
 ## Previous Release: 4.9.3
 
@@ -67,7 +70,7 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 
 - **React 19.3** - Latest React with improved performance and features
 - **Vite 8** - Lightning-fast build tool with instant HMR
-- **Vitest 4** - First-party test runner with React Testing Library
+- **Vitest 5** - First-party test runner with React Testing Library
 - **Bootstrap 5.3.9** - Modern CSS framework with utilities
 - **Redux Toolkit** - State management
 - **React Router v8.5** - Navigation and routing
@@ -77,7 +80,7 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 
 - **30+ Ready-to-use Components** - Forms, tables, charts, modals, and more
 - **Multiple Dashboard Layouts** - Analytics, CRM, Commerce, Sales, and Minimal
-- **Advanced Form Elements** - Date pickers, file uploads, text editors, sliders
+- **Advanced Form Elements** - File uploads, input masks, a text editor, typeahead, sliders
 - **Data Visualization** - Chart.js (MIT) and Recharts integration
 - **Interactive Maps** - Leaflet/OpenStreetMap and Vector Maps (no API key required)
 - **Responsive Design** - Mobile-first approach with all device compatibility
@@ -88,7 +91,23 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 - **Header Variations** - Multiple header styles and configurations
 - **Footer Components** - Fixed and dynamic footer options
 - **Theme Customization** - 9 pre-built color schemes
-- **Dark Mode Support** - Professional dark theme option
+- **Dark Mode** - Light by default, dark or automatic (follows the system setting) in the settings panel
+
+## Demo Pages
+
+The template has 70 demo pages. The sidebar links to a selection of 22 of them. The others are ready to use too; open them at `#` plus the address, for example `http://localhost:3001/#/apps/mailbox`:
+
+- **Dashboards**: `/dashboards/analytics`, `/dashboards/sales`, `/dashboards/commerce`, `/dashboards/minimal-dashboard-1`, `/dashboards/minimal-dashboard-2`
+- **Apps**: `/apps/mailbox`, `/apps/chat`, `/apps/faq-section`
+- **User pages**: `/pages/login`, `/pages/login-boxed`, `/pages/register`, `/pages/register-boxed`, `/pages/forgot-password`, `/pages/forgot-password-boxed`
+- **Elements**: `/elements/buttons-square`, `/elements/buttons-pills`, `/elements/buttons-shadow`, `/elements/buttons-icons`, `/elements/timelines`, `/elements/visibility-sensor`, `/elements/loaders`
+- **Components**: `/components/ratings`, `/components/image-cropper`, `/components/guided-tours`, `/components/calendar`, `/components/accordion`, `/components/block-loading`, `/components/count-up`, `/components/pagination`, `/components/scrollable-elements`, `/components/sticky-elements`
+- **Tables**: `/tables/datatables`
+- **Widgets**: `/widgets/dashboard-boxes`, `/widgets/chart-boxes-2`, `/widgets/profile-boxes`, `/widgets/content-boxes`
+- **Forms**: `/forms/sticky-headers`, `/forms/rangeslider`, `/forms/dropzone`, `/forms/typeahead`, `/forms/toggle-switch`, `/forms/wysiwyg-editor`, `/forms/clipboard`, `/forms/input-mask`
+- **Charts**: `/charts/sparklines-1`, `/charts/sparklines-2`, `/charts/gauges`, `/charts/chartjs-advanced`
+
+To add a page to the sidebar, add an entry to `src/Layout/AppNav/NavItems.jsx`.
 
 ## Quick Start
 
@@ -197,7 +216,7 @@ Copy [.env.example](.env.example) to `.env.local` and adjust as needed. Only `VI
 
 Two layers of tests:
 
-**Unit / component (Vitest + React Testing Library)** — tests live next to the code as `*.test.jsx`:
+**Unit / component (Vitest + React Testing Library)** — tests of one module live next to it as `*.test.jsx`, checks across the template (menu links, forms, imports, color schemes) in [tests/](tests/):
 
 ```bash
 npm test              # watch mode
@@ -207,7 +226,7 @@ npm run test:coverage # v8 coverage report under coverage/
 
 Shared setup (matchers, RTL cleanup, `matchMedia` / `ResizeObserver` / `localStorage` shims) is in [vitest.setup.js](vitest.setup.js); config is in [vitest.config.js](vitest.config.js).
 
-**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) spins up `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. First run needs the browser installed:
+**End-to-end (Playwright)** — [e2e/routes.spec.js](e2e/routes.spec.js) starts `npm run preview` and walks 24 demo routes, failing on any uncaught page error or "Element type is invalid" / "not a constructor" console error. It also checks the redirect of unknown addresses and the carousel. Run `npm run build` before it; the first run needs the browser installed:
 
 ```bash
 npm run test:e2e:install    # once
@@ -220,12 +239,12 @@ Config in [playwright.config.js](playwright.config.js).
 
 - **Top-level `<ErrorBoundary>`** ([src/components/ErrorBoundary.jsx](src/components/ErrorBoundary.jsx)) catches any render-time crash in the demo pages and shows a friendly card with the error message, component stack (dev only), and a reload button instead of blanking the screen.
 - **Theme preferences persist to `localStorage`** ([src/config/persistThemeOptions.js](src/config/persistThemeOptions.js)). Color scheme, fixed-header / fixed-sidebar / fixed-footer toggles, background image, dark-mode choice, and the page-title options all survive refresh. A whitelist controls what gets written so non-persisted UI state stays in memory.
-- **Dark mode** via Bootstrap 5.3's `data-bs-theme`. Auto (follows `prefers-color-scheme`), Light, or Dark — picked from the ThemeOptions side panel and persisted. [`src/hooks/useDarkModeSync.js`](src/hooks/useDarkModeSync.js) keeps `<html>` in sync and re-reacts to OS changes when the user leaves the pref on Auto.
+- **Dark mode** via Bootstrap 5.3's `data-bs-theme`. Light (the default), Dark, or Auto (follows `prefers-color-scheme`) — picked from the ThemeOptions side panel and persisted. The dark rules for the template's own layout and widgets are in [src/assets/themes/_dark-mode.scss](src/assets/themes/_dark-mode.scss). [`src/hooks/useDarkModeSync.js`](src/hooks/useDarkModeSync.js) keeps `<html>` in sync and re-reacts to OS changes when the user leaves the pref on Auto.
 - **Accessibility basics** — skip-to-content link, `<header>` / `<nav>` / `<main>` landmarks, `:focus-visible` rings, `aria-label` / `aria-expanded` / `aria-pressed` on icon-only buttons, keyboard activation on the mobile overlay scrim.
 
 ## Starting a new project
 
-See [STARTER.md](STARTER.md) for the full "strip to starter" guide. Short version: `rm -rf src/DemoPages/`, swap three files, and you're left with just the shell + reliability features.
+See [STARTER.md](STARTER.md) for the full "strip to starter" guide. Short version: copy the shell out of `src/DemoPages/`, delete that folder, edit four files, and you're left with just the shell + reliability features.
 
 ## Continuous Integration
 
@@ -233,10 +252,11 @@ GitHub Actions runs on every push and pull request using the Node version pinned
 
 1. `npm ci`
 2. `npm run lint`
-3. `npx vitest run`
-4. `npm run build`
-5. `npx playwright install --with-deps chromium`
-6. `npx playwright test --project=chromium` (Playwright report uploaded as an artifact if any step fails)
+3. `npm run format:check`
+4. `npx vitest run`
+5. `npm run build`
+6. `npx playwright install --with-deps chromium`
+7. `npx playwright test --project=chromium` (Playwright report uploaded as an artifact if any step fails)
 
 See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
@@ -262,7 +282,7 @@ ArchitectUI React supports all modern browsers:
 
 ### Theme Colors
 
-Customize the color scheme by modifying the Sass variables in:
+The active color scheme is set in `src/assets/themes/_layout-variables.scss`: comment out `@import 'default/variables';` and remove the `//` in front of one of the other eight. The colors of each scheme are Sass variables in:
 
 - `src/assets/themes/[theme-name]/_variables.scss`
 
@@ -354,7 +374,7 @@ Upgrade to **[ArchitectUI React PRO](https://dashboardpack.com/theme-details/arc
 - **Charts**: Chart.js 4.6 (react-chartjs-2, chartjs-plugin-zoom), Recharts 3.11
 - **Maps**: Leaflet 1.9, react-simple-maps 5.1
 - **Icons**: FontAwesome 7.3, React Icons 5.7
-- **Forms**: React Select, React Datepicker, @react-input/mask, rc-input-number
+- **Forms**: React Select, React Bootstrap Typeahead, React Dropzone, @react-input/mask, rc-slider
 - **Editor**: react-simple-wysiwyg
 - **Notifications**: SweetAlert2, React Toastify
 - **Animations**: Framer Motion 15
@@ -376,7 +396,7 @@ We welcome contributions. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full d
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make sure `npm run lint`, `npm test -- --run`, and `npm run build` all pass locally — same checks CI runs
+3. Make sure `npm run lint`, `npm run format:check`, `npm test -- --run`, `npm run build` and `npm run test:e2e` all pass locally — same checks CI runs
 4. Commit your changes (`git commit -m 'Add amazing feature'`)
 5. Push to the branch (`git push origin feature/amazing-feature`) and open a Pull Request
 

@@ -1,8 +1,8 @@
 # Starting a new project from this template
 
-ArchitectUI ships with ~150 demo pages so you can see every component in context. When you start a real project, you want the shell — header, sidebar, footer, theme system, persistence, error boundary, CI — without the demos.
+ArchitectUI ships with 70 demo pages so you can see every component in context. When you start a real project, you want the shell — header, sidebar, footer, theme system, persistence, error boundary, CI — without the demos.
 
-This guide explains exactly what to keep, what to delete, and the four edits you need to make afterwards.
+This guide explains exactly what to keep, what to delete, and the edits you need to make afterwards.
 
 ## TL;DR
 
@@ -41,6 +41,7 @@ Two files import from the folder you just deleted, and two more hold demo conten
 
 ```jsx
 import { Fragment, Suspense, lazy } from 'react';
+import { createPortal } from 'react-dom';
 import { Routes, Route, Navigate } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 import SuspenseFallback from './SuspenseFallback';
@@ -59,9 +60,10 @@ const AppMain = () => (
     <Routes>
       <Route path="/dashboard" element={lazyRoute(Dashboard)} />
       <Route path="/settings" element={lazyRoute(Settings)} />
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
-    <ToastContainer />
+    {/* In <body>, so that notifications lie above the fixed header */}
+    {createPortal(<ToastContainer />, document.body)}
   </Fragment>
 );
 
@@ -70,7 +72,7 @@ export default AppMain;
 
 ### 2. `src/Layout/AppNav/NavItems.jsx` — swap the sidebar menu
 
-The sidebar navigation entries are defined here as a plain JS array. Replace the demo entries with your own — the shape is documented in the file header.
+The sidebar entries are defined here as plain arrays, one for each heading in `VerticalNavWrapper.jsx` next to it. Replace the demo entries with your own; the comment at the top of the file lists the fields. To rename or drop a heading, edit `VerticalNavWrapper.jsx`.
 
 ### 3. `src/Layout/AppHeader/Components/UserBox.jsx` — edit the user-box dropdown
 
@@ -78,17 +80,30 @@ The avatar, name and menu entries in the user dropdown are demo content written 
 
 ### 4. `src/index.jsx` — mount your own shell
 
-`src/index.jsx` imports `Main` from `src/DemoPages/Main`, which puts the header, sidebar, content area and footer together. Copy `src/DemoPages/Main/index.jsx` to `src/App.jsx` before you delete the demos (its imports then start with `./` instead of `../../`), and import that file instead.
+`src/index.jsx` imports `Main` from `src/DemoPages/Main`, which puts the header, sidebar, content area and footer together. Copy `src/DemoPages/Main/index.jsx` to `src/App.jsx` before you delete the demos (its imports then start with `./` instead of `../../`), and change **both** places in `src/index.jsx` that name the old file:
+
+```jsx
+import Main from './App';
+
+// further down
+import.meta.hot.accept('./App', (newModule) => {
+```
+
+If the second one still says `./DemoPages/Main`, the build works but the dev server shows an error.
 
 ## Things to verify after trimming
 
 ```bash
 npm run lint       # 0 errors expected
 npm run build      # should finish in ~3–4 s
-npm test -- --run  # unit tests still green (Redux + error boundary + persist layer)
+npm test -- --run  # green, apart from the tests of the demo named below
 ```
 
-The 24-route Playwright smoke test (`npm run test:e2e`) will fail after you delete `DemoPages/` because the routes no longer exist. Either delete `e2e/routes.spec.js` and replace it with tests for your own routes, or update the `routes` array at the top of the file to point at your new paths.
+These tests describe the demo and will fail once `DemoPages/` is gone:
+
+- `tests/navigation.test.jsx` compares the menu, the README and the demo routes. Delete it, or point it at your own routes.
+- `tests/source.test.js` looks for the demo sections in the check of the chart libraries. Remove that `describe` block, or the line that counts the sections.
+- `e2e/routes.spec.js` (`npm run test:e2e`) opens 24 demo routes. Update the `routes` array at the top of the file and remove the tests below it.
 
 ## Where `src/Layout/*` still knows about demos
 
@@ -96,7 +111,7 @@ The layout shell is almost entirely framework, but a few places still hold demo 
 
 - **`src/Layout/AppMain/PageTitle.jsx`** and siblings — these are the dashboard page headers with icon / subheading. The breadcrumb text is hard-coded per page type. They're generic enough to keep; change the text to match your app.
 - **`src/Layout/AppHeader/Components/UserBox.jsx`** — ships with a demo avatar, name and menu. See item 3 above.
-- **`src/Layout/AppFooter/Components/`** — the footer dots and mega menu show demo messages, timeline and links.
+- **`src/Layout/AppFooter/Components/`** — two ready-made pieces, `FooterDots` and `FooterMegaMenu`, with demo messages, a timeline and links. The footer does not use them; import them in `src/Layout/AppFooter/index.jsx` if you want them, or delete the folder.
 
 Nothing in `src/Layout/` imports from `src/DemoPages/` except `AppMain/index.jsx`, so you can grep your codebase with `grep -r DemoPages src/` after the trim to confirm everything is gone.
 
@@ -129,13 +144,13 @@ src/
 
 ## Minimum starter checklist
 
-- [ ] Copy `src/DemoPages/Main/index.jsx` to `src/App.jsx`, import it in `src/index.jsx`
+- [ ] Copy `src/DemoPages/Main/index.jsx` to `src/App.jsx`, change the import **and** the `import.meta.hot.accept()` line in `src/index.jsx`
 - [ ] `rm -rf src/DemoPages`
 - [ ] Replace `src/Layout/AppMain/index.jsx` routes with your own
 - [ ] Replace `src/Layout/AppNav/NavItems.jsx` menu with your own
 - [ ] Replace the demo content in `src/Layout/AppHeader/Components/UserBox.jsx`
-- [ ] Replace or delete `e2e/routes.spec.js` for your routes
-- [ ] `npm run lint && npm run build` pass
+- [ ] Replace or delete `e2e/routes.spec.js` and `tests/navigation.test.jsx`, trim `tests/source.test.js`
+- [ ] `npm run lint && npm run build` pass, and `npm start` opens without an error
 - [ ] Swap `public/favicon.ico` and `index.html` `<title>` / `<meta description>` for your brand
 
 You're done. The template's reliability floor (CI, ErrorBoundary, persistence, dark mode, accessibility basics) carries over unchanged.

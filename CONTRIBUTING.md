@@ -33,6 +33,7 @@ No extra flags are needed. The `overrides` block in [package.json](package.json)
 | `npm test -- --run`         | Run Vitest once (same mode used in CI).          |
 | `npm run test:ui`           | Open the Vitest UI.                              |
 | `npm run test:coverage`     | Run Vitest once with v8 coverage.                |
+| `npm run test:e2e`          | Run the Playwright tests (needs a build first).  |
 
 ## Environment
 
@@ -47,7 +48,7 @@ Copy [.env.example](.env.example) to `.env.local` and tweak values as needed. Su
 
 ```text
 src/
-├── DemoPages/     demo screens (lazy-loaded per route in AppMain.jsx)
+├── DemoPages/     demo screens (lazy-loaded, see routes.jsx)
 ├── Layout/        AppHeader / AppSidebar / AppFooter / AppMain
 ├── assets/        SCSS entry + images + themes
 ├── components/    shared components
@@ -68,7 +69,7 @@ The build system is Vite. Manual vendor chunking lives in [vite.config.js](vite.
 
 ## Testing
 
-Tests live next to the code under test as `*.test.jsx` and use Vitest + React Testing Library. The entry point is [vitest.config.js](vitest.config.js); shared setup (matchers, RTL cleanup, `matchMedia` / `ResizeObserver` shims) lives in [vitest.setup.js](vitest.setup.js).
+Tests of one module live next to it as `*.test.jsx`; checks across the template (menu, styles, imports, forms) live in `tests/`. Both use Vitest + React Testing Library. The entry point is [vitest.config.js](vitest.config.js); shared setup (matchers, RTL cleanup, `matchMedia` / `ResizeObserver` shims) lives in [vitest.setup.js](vitest.setup.js).
 
 ```bash
 npm test              # watch mode
@@ -82,7 +83,7 @@ When you write new tests:
 - **Prefer behavior-level tests.** Render via RTL, assert on what the user sees.
 - **Keep unit tests pure.** Reducers and helpers get plain-JS tests — no DOM.
 
-CI runs `lint`, `vitest run`, and `build` on every push and PR — see [.github/workflows/ci.yml](.github/workflows/ci.yml).
+CI runs `lint`, `format:check`, `vitest run`, `build` and the Playwright tests on every push and PR — see [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Commits
 
@@ -93,7 +94,7 @@ CI runs `lint`, `vitest run`, and `build` on every push and PR — see [.github/
 ## Pull Requests
 
 1. Fork the repo and create a feature branch (`feature/<short-name>`).
-2. Make sure `npm run lint`, `npm test -- --run`, and `npm run build` all pass locally — same checks CI runs.
+2. Make sure `npm run lint`, `npm run format:check`, `npm test -- --run`, `npm run build` and `npm run test:e2e` all pass locally — same checks CI runs.
 3. Open a PR against `master`. Include screenshots or a short recording when UI changes are user-visible.
 4. Keep PRs small and focused — reviewers merge faster.
 
