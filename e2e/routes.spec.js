@@ -106,17 +106,84 @@ test('phone masks take a number with and without its country code', async ({ pag
   await expect(fields.nth(0)).toHaveValue('+49 12 3');
 });
 
-test('dark mode: the numbers in progress circles stand out from the card', async ({ page }) => {
-  await page.addInitScript(() =>
-    localStorage.setItem('architectui.themeOptions', JSON.stringify({ darkMode: 'dark' }))
-  );
-  await page.goto('/#/elements/list-group', { waitUntil: 'networkidle' });
-  const colors = await page
-    .locator('#main-content svg text')
-    .evaluateAll((texts) => texts.map((text) => getComputedStyle(text).fill));
-  expect(colors.length).toBeGreaterThan(0);
-  for (const color of colors) expect(Number(color.match(/\d+/)[0])).toBeGreaterThan(180);
-});
+/** Expects a contrast of 4.5 or more between the text of the elements and what is behind it. */
+async function expectReadable(elements, atLeast = 1) {
+  if (atLeast) await expect(elements.first()).toBeVisible();
+  const low = () =>
+    elements.evaluateAll((found) => {
+      const context = document.createElement('canvas').getContext('2d');
+      const rgba = (color) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+        return [r, g, b, a / 255];
+      };
+      const over = ([r, g, b, a], back) => [r, g, b].map((v, i) => v * a + back[i] * (1 - a));
+      const luminance = (color) => {
+        const [r, g, b] = color.map((v) =>
+          v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4
+        );
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      return found.flatMap((element) => {
+        const layers = [];
+        for (let node = element; node; node = node.parentElement) {
+          layers.unshift(rgba(getComputedStyle(node).backgroundColor));
+        }
+        const back = layers.reduce((below, layer) => over(layer, below), [255, 255, 255]);
+        const style = getComputedStyle(element);
+        const text = over(rgba(element instanceof SVGElement ? style.fill : style.color), back);
+        const [dark, light] = [luminance(back), luminance(text)].sort((a, b) => a - b);
+        const contrast = (light + 0.05) / (dark + 0.05);
+        return contrast < 4.5 ? [`${contrast.toFixed(2)} ${element.textContent.slice(0, 40)}`] : [];
+      });
+    });
+  await expect.poll(low).toEqual([]); // colors fade in
+}
+
+for (const mode of ['light', 'dark']) {
+  test.describe(`${mode} mode`, () => {
+    test.beforeEach(({ page }) =>
+      page.addInitScript(
+        (darkMode) =>
+          localStorage.setItem('architectui.themeOptions', JSON.stringify({ darkMode })),
+        mode
+      )
+    );
+
+    test('the numbers in progress circles stand out from the card', async ({ page }) => {
+      await page.goto('/#/elements/list-group', { waitUntil: 'networkidle' });
+      await expectReadable(page.locator('#main-content svg text'));
+    });
+
+    test('an open modal can be read', async ({ page }) => {
+      await page.goto('/#/components/modals', { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: 'Basic Modal' }).click();
+      const modal = page.locator('.modal.show');
+      await expect(modal).toBeVisible();
+      await expectReadable(modal.locator('.modal-title, .modal-body, .modal-footer .btn'));
+    });
+
+    test('an open popover can be read', async ({ page }) => {
+      await page.goto('/#/components/tooltips-popovers', { waitUntil: 'networkidle' });
+      await page.locator('#Popover-1').click();
+      await expectReadable(page.locator('.popover-header, .popover-body'));
+    });
+
+    test('every step of the guided tour can be read', async ({ page }) => {
+      await page.goto('/#/components/guided-tours', { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: 'Try it' }).click();
+      const box = page.locator('.reactour__popover');
+      for (let step = 1; step <= 8; step++) {
+        await expect(box.locator('> span').first()).toHaveText(String(step));
+        await expectReadable(box);
+        await expectReadable(box.locator('p, a, strong, button:has-text("Please")'), 0);
+        await page.keyboard.press('ArrowRight');
+      }
+    });
+  });
+}
 
 test('phone: the text on carousel slides has room', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
