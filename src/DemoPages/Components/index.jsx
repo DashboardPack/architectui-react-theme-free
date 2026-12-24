@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 const Tabs = lazy(() => import('./Tabs/'));
@@ -19,7 +19,6 @@ const Pagination = lazy(() => import('./Pagination/'));
 const ProgressBar = lazy(() => import('./ProgressBar/'));
 const ScrollableElements = lazy(() => import('./ScrollableElements/'));
 const StickyElements = lazy(() => import('./StickyElements/'));
-const TreeView = lazy(() => import('./TreeView/'));
 
 const Components = () => (
   <Fragment>
@@ -42,7 +41,7 @@ const Components = () => (
         <Route path="progress-bar" element={<ProgressBar />} />
         <Route path="scrollable-elements" element={<ScrollableElements />} />
         <Route path="sticky-elements" element={<StickyElements />} />
-        <Route path="tree-view" element={<TreeView />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

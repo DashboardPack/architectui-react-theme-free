@@ -94,7 +94,6 @@ body {
 @import 'elements/forms';
 @import 'elements/pagination';
 @import 'elements/chat';
-@import 'elements/forms-wizard';
 
 // DASHBOARD BOXES
 
@@ -155,9 +154,6 @@ body {
 // Splitters
 @import 'components/splitters/splitters';
 
-// Tree View
-@import 'components/tree-view/tree-view';
-
 // Tables
 @import 'components/tables/tables';
 
@@ -167,17 +163,11 @@ body {
 
 // FORMS
 
-@import 'components/forms/datepicker/datepicker';
 @import 'components/forms/rangeslider/rangeslider';
-@import 'components/forms/multiselect/multiselect';
 @import 'components/forms/wysiwyg/wysiwyg';
 @import 'components/forms/toggle-switch/switch';
 @import 'components/forms/dropzone/dropzone';
 @import 'components/forms/typeahead/typeahead';
-
-// REACT WIDGETS (Disabled for React 19 compatibility)
-
-// @import "components/react-widgets/scss/react-widgets";
 
 // DEMO
 

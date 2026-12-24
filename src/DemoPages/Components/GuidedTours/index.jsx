@@ -88,15 +88,6 @@ const tourConfig = [
     ),
   },
   {
-    selector: '[data-tut="reactour__scroll"]',
-    content:
-      'Probably you noted that the Tour scrolled directly to the desired place, and you could control the time also…',
-  },
-  {
-    selector: '[data-tut="reactour__scroll--hidden"]',
-    content: 'Also when places are pretty hidden…',
-  },
-  {
     selector: '[data-tut="reactour__action"]',
     content: 'When arrived on each place you could fire an action, like… (look at the console)',
   },

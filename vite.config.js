@@ -190,7 +190,7 @@ export default defineConfig(({ mode }) => {
               },
               {
                 name: 'vendor-bootstrap',
-                test: /[\\/]node_modules[\\/](reactstrap|react-bootstrap|bootstrap|@restart)[\\/]/,
+                test: /[\\/]node_modules[\\/](reactstrap|bootstrap)[\\/]/,
               },
               { name: 'vendor-fontawesome', test: /[\\/]node_modules[\\/]@fortawesome[\\/]/ },
               {
