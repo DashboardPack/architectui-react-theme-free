@@ -216,7 +216,12 @@ export default class AnalyticsDashboard1 extends Component {
               </div>
               <div className="btn-actions-pane-right text-capitalize">
                 <span className="d-inline-block ms-2" style={{ width: 200 }}>
-                  <Select value={selectedOption} onChange={this.handleChange} options={options} />
+                  <Select
+                    classNamePrefix="react-select"
+                    value={selectedOption}
+                    onChange={this.handleChange}
+                    options={options}
+                  />
                 </span>
               </div>
             </CardHeader>

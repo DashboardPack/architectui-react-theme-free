@@ -57,7 +57,7 @@ function ThemeOptions() {
   const enablePageTabsAlt = useSelector((s) => s.ThemeOptions.enablePageTabsAlt);
   const enableBackgroundImage = useSelector((s) => s.ThemeOptions.enableBackgroundImage);
   const backgroundImage = useSelector((s) => s.ThemeOptions.backgroundImage);
-  const darkMode = useSelector((s) => s.ThemeOptions.darkMode) || 'auto';
+  const darkMode = useSelector((s) => s.ThemeOptions.darkMode) || 'light';
 
   const [showing, setShowing] = useState(false);
 
@@ -117,7 +117,7 @@ function ThemeOptions() {
                         <Button
                           key={value}
                           type="button"
-                          color={darkMode === value ? 'primary' : 'light'}
+                          color={darkMode === value ? 'primary' : 'secondary'}
                           outline={darkMode !== value}
                           onClick={() => setDarkMode(value)}
                           aria-pressed={darkMode === value}
@@ -674,7 +674,7 @@ function ThemeOptions() {
                       className={cx('swatch-holder bg-light', {
                         active: backgroundColor === 'bg-light sidebar-text-dark',
                       })}
-                      onClick={() => setBackgroundColor('bg-light  sidebar-text-dark')}
+                      onClick={() => setBackgroundColor('bg-light sidebar-text-dark')}
                     />
                     <div
                       className={cx('swatch-holder bg-dark', {

@@ -1,0 +1,389 @@
+// Dark mode
+//
+// Bootstrap's own components follow `data-bs-theme="dark"` on <html>. The rules
+// below do the same for the template's layout and widgets.
+
+$dark-page: #16191d;
+$dark-surface: $gray-900;
+$dark-border: rgba(255, 255, 255, 0.12);
+$dark-text: $gray-300;
+$dark-text-soft: rgba(255, 255, 255, 0.65);
+$dark-hover: rgba(255, 255, 255, 0.08);
+$dark-link: tint-color($primary, 45%);
+
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  body,
+  .app-container {
+    background: $dark-page;
+  }
+
+  .app-main__outer {
+    background: none;
+  }
+
+  // Header, sidebar, footer
+
+  .app-header,
+  .app-sidebar,
+  .app-footer,
+  .app-footer .app-footer__inner,
+  .app-header__logo,
+  .theme-settings__inner {
+    background: $dark-surface;
+  }
+
+  .app-sidebar,
+  .app-footer,
+  .app-header__logo {
+    border-color: $dark-border;
+  }
+
+  .ui-theme-settings .themeoptions-heading {
+    color: $dark-text;
+    background: $dark-page;
+    border-color: $dark-border;
+  }
+
+  .app-page-title {
+    background: rgba(255, 255, 255, 0.03);
+
+    // Light tile: many of the icons are drawn in a dark gradient
+    .page-title-icon {
+      background: $gray-200;
+    }
+  }
+
+  .app-header:not(.header-text-dark) .logo-src,
+  .app-sidebar:not(.sidebar-text-dark) .logo-src {
+    background: url('../../assets/utils/images/logo.png');
+  }
+
+  .app-sidebar:not(.sidebar-text-dark) {
+    --sidebar-link-color: #{$dark-text};
+  }
+
+  .app-sidebar:not(.sidebar-text-dark, .sidebar-text-light) {
+    .app-sidebar__heading {
+      color: $dark-link;
+
+      &::before {
+        background: $dark-border;
+      }
+    }
+
+    .metismenu-link {
+      color: $dark-text;
+
+      &:hover,
+      &.active {
+        color: $dark-link;
+        background: $dark-hover;
+      }
+    }
+
+    .metismenu-container .metismenu-container.visible {
+      &::before {
+        background: $dark-hover;
+      }
+
+      & > .metismenu-item > .metismenu-link {
+        color: $dark-text-soft;
+
+        &:hover,
+        &.active {
+          color: $dark-link;
+          background: $dark-hover;
+        }
+      }
+    }
+  }
+
+  // Text in the brand's dark tones
+
+  .text-primary {
+    color: $dark-link !important;
+  }
+
+  .text-focus {
+    color: tint-color($focus, 55%) !important;
+  }
+
+  .card-title,
+  .card-header-title,
+  .form-heading,
+  .actions-icon-btn .btn-icon-only {
+    color: $dark-text;
+  }
+
+  .card-subtitle,
+  .form-heading p {
+    color: $dark-text-soft;
+  }
+
+  .card .widget-numbers.text-dark,
+  .card .widget-title {
+    color: $dark-text !important;
+  }
+
+  // Cards, lists and tabs
+
+  .card,
+  .accordion {
+    --bs-card-cap-bg: rgba(255, 255, 255, 0.03);
+    --bs-card-border-color: #{$dark-border};
+  }
+
+  .bg-white {
+    background: $dark-surface !important;
+  }
+
+  .btn-link:not(.text-primary, [class*='text-']) {
+    --bs-btn-color: #{$dark-link};
+    --bs-btn-hover-color: #{tint-color($primary, 65%)};
+  }
+
+  .btn-outline-focus {
+    --bs-btn-color: #{tint-color($focus, 55%)};
+    --bs-btn-border-color: #{tint-color($focus, 25%)};
+  }
+
+  .btn-outline-dark {
+    --bs-btn-color: #{$dark-text};
+    --bs-btn-border-color: #{$gray-600};
+  }
+
+  .tabs-lg-alternate.card-header .nav-item .nav-link {
+    color: $dark-text;
+    background: $dark-hover;
+    border-color: $dark-border;
+
+    &.active {
+      background: $dark-surface;
+    }
+
+    .tab-subheading {
+      color: $dark-text;
+    }
+  }
+
+  .RRT__tab,
+  .tabs-nav .tab-button,
+  .card-header > .nav .nav-link,
+  .card-header.card-header-tab .nav .nav-link {
+    color: $dark-text;
+
+    &:hover,
+    &.active {
+      color: $dark-link;
+    }
+  }
+
+  .card-tabs-animated .RRT__tab--selected {
+    color: $white;
+  }
+
+  .RRT__tab--selected {
+    color: $dark-link;
+  }
+
+  .body-tabs-layout {
+    border-color: $dark-border;
+  }
+
+  .body-tabs-big {
+    background: $dark-surface;
+
+    .RRT__tab--selected {
+      color: $white;
+    }
+  }
+
+  .card-header {
+    color: $dark-text;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: $dark-border;
+  }
+
+  .divider,
+  .nav-item-divider,
+  .header-btn-lg::before {
+    background: $dark-border;
+  }
+
+  .app-footer__inner,
+  .tabs-nav-wrapper,
+  .body-tabs,
+  .accordion .collapse,
+  .accordion-wrapper,
+  .grid-menu [class*='col-'],
+  .table,
+  .table th,
+  .table td {
+    border-color: $dark-border !important;
+  }
+
+  // Chat, mailbox, FAQ
+
+  .chat-box {
+    background: $dark-hover;
+  }
+
+  .app-inner-layout__header.bg-heavy-rain {
+    color: $gray-900;
+  }
+
+  .app-inner-layout__sidebar,
+  .app-inner-layout__sidebar-header,
+  .app-inner-layout__sidebar-footer,
+  .app-inner-layout__top-pane,
+  .app-inner-layout__bottom-pane {
+    background: $dark-surface !important;
+    border-color: $dark-border !important;
+  }
+
+  .shadow-overflow::before {
+    background: linear-gradient(to bottom, $dark-surface 20%, rgba($dark-surface, 0) 100%);
+  }
+
+  .shadow-overflow::after {
+    background: linear-gradient(to bottom, rgba($dark-surface, 0) 0%, $dark-surface 80%);
+  }
+
+  .app-logo {
+    background: url('../../assets/utils/images/logo.png');
+  }
+
+  // Data tables
+
+  .rdt_Table,
+  .rdt_TableHeadRow,
+  .rdt_TableRow,
+  .rdt_Pagination {
+    color: $dark-text;
+    background: $dark-surface;
+    border-color: $dark-border;
+  }
+
+  .rdt_TableRow:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .rdt_TableCol,
+  .rdt_TableCell {
+    color: $dark-text;
+    border-color: $dark-border;
+  }
+
+  .rdt_TableCol {
+    color: $dark-link;
+  }
+
+  .rdt_Pagination button,
+  .rdt_Pagination button svg {
+    color: $dark-text;
+    fill: $dark-text;
+  }
+
+  .rdt_selectWrapper,
+  .rdt_selectWrapper select {
+    color: $dark-text;
+    background: $dark-surface;
+  }
+
+  // Forms and sliders
+
+  .input-group-text {
+    color: $dark-text;
+    background: $dark-hover;
+    border-color: $gray-700;
+  }
+
+  .react-select__control,
+  .react-select__menu {
+    background: $dark-surface;
+    border-color: $gray-700;
+  }
+
+  .react-select__single-value {
+    color: $dark-text;
+  }
+
+  .react-select__option {
+    color: $dark-text;
+    background: transparent;
+
+    &:hover,
+    &.react-select__option--is-focused {
+      background: $dark-hover;
+    }
+
+    &.react-select__option--is-selected {
+      color: $white;
+      background: $primary;
+    }
+  }
+
+  .rc-slider-mark-text-active,
+  .rc-slider-mark-text-active strong {
+    color: $dark-text;
+  }
+
+  .rc-slider-rail {
+    background: $gray-700;
+  }
+
+  // Calendar
+
+  .rbc-toolbar button {
+    color: $dark-text;
+    border-color: $dark-border;
+
+    &:hover,
+    &:focus,
+    &.rbc-active {
+      color: $white;
+      background: $primary;
+      border-color: $primary;
+    }
+  }
+
+  .rbc-month-view,
+  .rbc-time-view,
+  .rbc-agenda-view table,
+  .rbc-month-row,
+  .rbc-header,
+  .rbc-day-bg,
+  .rbc-time-header,
+  .rbc-time-header-content,
+  .rbc-time-content,
+  .rbc-time-content > * + * > *,
+  .rbc-timeslot-group,
+  .rbc-day-slot .rbc-time-slot,
+  .rbc-agenda-view table td,
+  .rbc-agenda-view table th {
+    border-color: $dark-border !important;
+  }
+
+  .rbc-off-range-bg {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .rbc-today {
+    background: rgba($primary, 0.25);
+  }
+
+  .rbc-overlay {
+    background: $dark-surface;
+    border-color: $dark-border;
+  }
+
+  // Text on photos and dark slides stays light
+
+  .carousel {
+    --bs-carousel-indicator-active-bg: #{$white};
+    --bs-carousel-caption-color: #{$white};
+    --bs-carousel-control-icon-filter: none;
+  }
+}

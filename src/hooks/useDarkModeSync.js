@@ -23,7 +23,7 @@ export function resolveDarkMode(preference, systemPrefersDark) {
  * `prefers-color-scheme` media query. Mounts once near the app root.
  */
 export default function useDarkModeSync() {
-  const preference = useSelector((s) => s.ThemeOptions.darkMode) || 'auto';
+  const preference = useSelector((s) => s.ThemeOptions.darkMode) || 'light';
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;

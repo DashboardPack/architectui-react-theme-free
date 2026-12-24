@@ -137,7 +137,7 @@ export default function reducer(
     enablePageTitleSubheading: true,
     enablePageTabsAlt: true,
     // 'auto' follows prefers-color-scheme; 'light' / 'dark' are explicit.
-    darkMode: 'auto',
+    darkMode: 'light',
   },
   action
 ) {

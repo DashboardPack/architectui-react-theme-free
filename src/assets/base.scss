@@ -356,6 +356,10 @@ body {
 @import 'layout/sidebar/modifiers/_navmenu-vertical';
 @import 'layout/sidebar/modifiers/_closed-sidebar';
 
+// DARK MODE
+
+@import 'themes/dark-mode';
+
 // ACCESSIBILITY
 
 // Skip-to-content link: visually hidden until focused with Tab, then pinned
