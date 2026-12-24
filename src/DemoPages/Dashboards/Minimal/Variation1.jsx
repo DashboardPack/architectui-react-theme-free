@@ -156,7 +156,7 @@ export default class MinimalDashboard1 extends Component {
                 no additional SCSS was written!
               </Alert>
               <Row>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="widget-chart widget-chart2 text-start mb-3 card-btm-border card-shadow-primary border-primary">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -176,7 +176,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="widget-chart widget-chart2 text-start mb-3 card-btm-border card-shadow-danger border-danger">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -196,7 +196,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="widget-chart widget-chart2 text-start mb-3 card-btm-border card-shadow-warning border-warning">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -213,7 +213,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="widget-chart widget-chart2 text-start mb-3 card-btm-border card-shadow-success border-success">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -317,7 +317,7 @@ export default class MinimalDashboard1 extends Component {
                 </Col>
               </Row>
               <Row>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -341,7 +341,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -370,7 +370,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -402,7 +402,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-chat-wrapper-outer">
                       <div className="widget-chart-content">
@@ -438,7 +438,7 @@ export default class MinimalDashboard1 extends Component {
                 </div>
               </CardHeader>
               <Row>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-content p-0 w-100">
                       <div className="widget-content-outer">
@@ -457,7 +457,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-content p-0 w-100">
                       <div className="widget-content-outer">
@@ -476,7 +476,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-content p-0 w-100">
                       <div className="widget-content-outer">
@@ -495,7 +495,7 @@ export default class MinimalDashboard1 extends Component {
                     </div>
                   </Card>
                 </Col>
-                <Col md="6" lg="3">
+                <Col md="6" xl="3">
                   <Card className="card-shadow-primary mb-3 widget-chart widget-chart2 text-start">
                     <div className="widget-content p-0 w-100">
                       <div className="widget-content-outer">

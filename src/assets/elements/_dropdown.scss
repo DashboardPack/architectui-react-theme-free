@@ -360,6 +360,7 @@ body .dropdown-menu.dropdown-menu-inline {
   @include border-radius(0);
   display: inline-block;
   float: none;
+  min-width: 0;
   left: 0 !important;
   top: 0 !important;
   width: 100% !important;

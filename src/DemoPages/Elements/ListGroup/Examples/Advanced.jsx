@@ -206,7 +206,7 @@ class ListGroupExampleAdvanced extends Component {
                       </ListGroupItem>
                       <ListGroupItem>
                         <div className="widget-content p-0">
-                          <div className="widget-content-wrapper">
+                          <div className="widget-content-wrapper flex-wrap">
                             <div className="widget-content-left me-3">
                               <div className="widget-content-left">
                                 <img width={52} className="rounded" src={avatar6} alt="" />
@@ -223,7 +223,7 @@ class ListGroupExampleAdvanced extends Component {
                                 </span>
                               </div>
                             </div>
-                            <div className="widget-content-right text-end me-3">
+                            <div className="widget-content-right text-end me-3" style={{ flex: 1 }}>
                               <div>
                                 <b>52,5%</b>
                               </div>
@@ -731,7 +731,7 @@ class ListGroupExampleAdvanced extends Component {
                         </ListGroupItem>
                         <ListGroupItem>
                           <div className="widget-content p-0">
-                            <div className="widget-content-wrapper">
+                            <div className="widget-content-wrapper flex-wrap">
                               <div className="widget-content-left me-3">
                                 <div className="widget-content-left">
                                   <img width={52} className="rounded" src={avatar6} alt="" />
@@ -748,7 +748,10 @@ class ListGroupExampleAdvanced extends Component {
                                   </span>
                                 </div>
                               </div>
-                              <div className="widget-content-right text-end me-3">
+                              <div
+                                className="widget-content-right text-end me-3"
+                                style={{ flex: 1 }}
+                              >
                                 <div>
                                   <b>52,5%</b>
                                 </div>

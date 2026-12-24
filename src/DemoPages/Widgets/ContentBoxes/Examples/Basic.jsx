@@ -1199,7 +1199,7 @@ class BasicExample extends Component {
                                   y="0px"
                                   viewBox="0 0 288 288"
                                 >
-                                  <path fill="#333333">
+                                  <path fill="currentColor">
                                     <animate
                                       repeatCount="indefinite"
                                       attributeName="d"
@@ -2153,7 +2153,7 @@ class BasicExample extends Component {
                 <Col md="12">
                   <Card className="main-card mb-3">
                     <ListGroup flush>
-                      <ListGroupItem className="center-elem">
+                      <ListGroupItem className="center-elem flex-wrap">
                         <div className="widget-content p-0">
                           <div className="widget-content-wrapper">
                             <div className="widget-content-left me-3">

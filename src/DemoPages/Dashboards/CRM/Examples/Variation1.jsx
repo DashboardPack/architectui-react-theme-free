@@ -291,7 +291,7 @@ export default class CRMDashboard1 extends Component {
             </Col>
           </Row>
           <Row>
-            <Col md="12" lg="6" xl="5">
+            <Col md="12" xl="5">
               <Card className="mb-3">
                 <CardHeader className="card-header-tab card-header-tab-animation">
                   <div className="card-header-title">
@@ -870,7 +870,7 @@ export default class CRMDashboard1 extends Component {
                 </CardBody>
               </Card>
             </Col>
-            <Col md="12" lg="6" xl="7">
+            <Col md="12" xl="7">
               <Card className="mb-3">
                 <CardHeader className="card-header-tab">
                   <div className="card-header-title">

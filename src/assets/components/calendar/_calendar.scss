@@ -94,9 +94,10 @@
   }
 }
 
-// Below 360px the four view buttons are wider than the card
+// Below 360px the four view buttons are wider than the card. The calendar's own
+// stylesheet loads later, hence the longer selector.
 @media (max-width: 359.98px) {
-  .rbc-toolbar button {
+  .rbc-calendar .rbc-toolbar button {
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }

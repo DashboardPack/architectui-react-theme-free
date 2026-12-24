@@ -290,7 +290,7 @@ class ButtonsShadowOutline extends Component {
             </Col>
             <Col lg="6">
               <Row>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Checkbox Buttons</CardTitle>
@@ -387,7 +387,7 @@ class ButtonsShadowOutline extends Component {
                     </CardBody>
                   </Card>
                 </Col>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Radio Buttons</CardTitle>
