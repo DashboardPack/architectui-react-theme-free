@@ -84,3 +84,58 @@ test('the Bootstrap carousel moves to the next slide', async ({ page }) => {
   await expect(active).not.toHaveAttribute('aria-label', before);
   expect(pageErrors).toEqual([]);
 });
+
+test('phone masks take a number with and without its country code', async ({ page }) => {
+  await page.goto('/#/forms/input-mask', { waitUntil: 'networkidle' });
+  const fields = page.locator('#main-content input');
+  const type = async (index, text) => {
+    await fields.nth(index).fill('');
+    await page.waitForTimeout(100); // the mask reads the cursor on a timer
+    await fields.nth(index).pressSequentially(text, { delay: 30 });
+    return fields.nth(index).inputValue();
+  };
+  expect(await type(0, '+491234567')).toBe('+49 12 345 67');
+  expect(await type(0, '1234567')).toBe('+49 12 345 67');
+  expect(await type(1, '+7 (123) 4567890')).toBe('+7 (123) 456-78-90');
+
+  // Digits typed at the very start land behind the code
+  await type(0, '+49 23');
+  await fields.nth(0).press('Home');
+  await page.waitForTimeout(100);
+  await fields.nth(0).pressSequentially('1', { delay: 30 });
+  await expect(fields.nth(0)).toHaveValue('+49 12 3');
+});
+
+test('dark mode: the numbers in progress circles stand out from the card', async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem('architectui.themeOptions', JSON.stringify({ darkMode: 'dark' }))
+  );
+  await page.goto('/#/elements/list-group', { waitUntil: 'networkidle' });
+  const colors = await page
+    .locator('#main-content svg text')
+    .evaluateAll((texts) => texts.map((text) => getComputedStyle(text).fill));
+  expect(colors.length).toBeGreaterThan(0);
+  for (const color of colors) expect(Number(color.match(/\d+/)[0])).toBeGreaterThan(180);
+});
+
+test('phone: the text on carousel slides has room', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/components/carousel', { waitUntil: 'networkidle' });
+  const text = await page.locator('.slick-active .slider-content').first().boundingBox();
+  expect(text.width).toBeGreaterThan(200);
+});
+
+const narrow = [
+  '#/components/calendar',
+  '#/elements/list-group',
+  '#/forms/sticky-headers',
+  '#/widgets/content-boxes',
+];
+for (const hash of narrow) {
+  test(`small phone: no sideways scrolling on ${hash}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(`/${hash}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#main-content h5, #main-content button').first()).toBeAttached();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+}
