@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.9.4] - 2026-12-24
+## [4.9.4] - 2026-12-25
 
 Smaller page loads, dependency refresh, working color schemes and dark mode, and many fixes. **Node.js 22.22.2+, 24.15+ or 26+ is now required** (jsdom 31 and React Router 8.5 no longer support older versions), and installing no longer needs `--legacy-peer-deps`.
 
@@ -12,10 +12,10 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 
 ### Added
 
-- **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, progress circles, icons, calendar, mailbox, chat and the settings panel.
+- **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, progress circles, icons, calendar, mailbox, chat, modals, popovers, menus, typeahead tokens, chart tooltips and the settings panel. Toastify notifications, Sweet Alerts and map popups stay light boxes with dark text.
 - **`SimpleCarousel`**, a small carousel with Bootstrap's markup.
 - **Unknown addresses go to the start page.** They used to show an empty page.
-- **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. CI also checks the formatting.
+- **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. The Playwright tests measure the text contrast in an open modal, a popover and the guided tour in light and dark mode. CI also checks the formatting.
 - **The README lists the pages that have no entry in the sidebar.**
 
 ### Changed
@@ -50,19 +50,22 @@ Smaller page loads, dependency refresh, working color schemes and dark mode, and
 - **Dropdown entries** on Navigation Menus, Chat and Mailbox threw an error when clicked.
 - **Ratings** without their own symbols showed nothing; they show stars. Other blank icons in the rating examples and on the Analytics dashboard are back.
 - **Modals**: the examples with a custom close button and a custom close icon have a visible, working one.
-- **Guided tour**: two steps pointed outside the window.
+- **Guided tour**: two steps pointed outside the window. Its box follows dark mode, and the sentence in step 4 was light gray on white.
+- **Block loading** covered the cards with solid white. The card shows through again, and the cover follows dark mode.
+- **CRM dashboard**: opening "Variation 2" logged chart size warnings in the console.
 - **Settings panel**: the buttons for the theme mode are readable, and the chosen header or sidebar color is marked.
 - **Widgets > Content Boxes**: the live sparkline in the "Servers" box was empty.
 - **Development console**: no more React errors about unknown props, nested headings, or state updates before mounting on the tabs, cards, block loading, guided tour, sparkline, content box, login, register and forgot password pages.
 - **Timers**: the live sparklines and the "mix" Chart.js example kept running after you left the page.
 - **`FooterDots`**, a ready-made footer piece the template itself does not use, had a wrong import path.
-- **STARTER.md** pointed at files that had moved, imported from `react-router-dom`, and left out a line without which the dev server showed an error.
+- **STARTER.md** pointed at files that had moved, imported from `react-router-dom`, left out a line without which the dev server showed an error, and did not name every test that belongs to the demo pages.
 
 ### Verification
 
-- `npm run lint` 0 errors, 79 unit tests, 35 Playwright tests, production build.
+- `npm run lint` 0 errors, 79 unit tests, 42 Playwright tests, production build.
 - All 70 demo pages loaded in Chromium from the production build at 1440px and 390px, in light and dark mode: zero console errors. No horizontal overflow at 1440, 1200, 992, 768, 390 and 320px.
-- The app you get by following STARTER.md was built, and opened in the dev server.
+- Modals, popovers, tooltips, menus, guided tour, block loading, notifications, typeahead, chart tooltips, map popups and the settings panel opened in light and dark mode.
+- STARTER.md followed to the end: lint, unit tests, build, dev server and Playwright tests pass.
 - `npm audit`: 0 vulnerabilities.
 
 ## [4.9.3] - 2026-11-16
