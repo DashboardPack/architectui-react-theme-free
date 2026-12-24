@@ -4,7 +4,7 @@ Thanks for your interest in improving ArchitectUI React. This guide covers the d
 
 ## Prerequisites
 
-- **Node.js** — use the version pinned in [.nvmrc](.nvmrc) (Node 22 LTS). `nvm use` will pick it up automatically.
+- **Node.js** — use the version pinned in [.nvmrc](.nvmrc) (the latest Node 22; 22.22.2 is the oldest release that works). `nvm use` will pick it up automatically.
 - **npm** — ships with Node.
 
 ## Getting Started
@@ -12,10 +12,10 @@ Thanks for your interest in improving ArchitectUI React. This guide covers the d
 ```bash
 git clone https://github.com/DashboardPack/architectui-react-theme-free.git
 cd architectui-react-theme-free
-npm install --legacy-peer-deps
+npm install
 ```
 
-`--legacy-peer-deps` is required because a handful of older component libraries declare `react@^18` peers while we ship on React 19. The `overrides` block in [package.json](package.json) covers the runtime side.
+No extra flags are needed. The `overrides` block in [package.json](package.json) points a handful of older component libraries, which still declare older React versions as peers, at React 19.
 
 ## Scripts
 

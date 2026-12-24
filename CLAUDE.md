@@ -7,7 +7,7 @@ ArchitectUI is a free React 19 + Bootstrap 5.3 admin dashboard template. It ship
 ## Commands
 
 ```bash
-npm install --legacy-peer-deps   # REQUIRED flag — React 19 peer-dep conflicts otherwise
+npm install
 npm start                        # dev server, port 3001 (alias: npm run dev)
 npm run build                    # production build → build/
 npm run build:analyze            # build + open Rollup bundle visualizer
@@ -27,9 +27,9 @@ npm run test:e2e:install         # once: install Playwright's Chromium
 npm run test:e2e                 # Playwright route smoke test (builds + previews internally)
 ```
 
-Run a single unit test: `npm test -- --run src/config/configureStore.test.jsx` (or pass `-t "name"` to filter by test name). Node >= 20 (`.nvmrc`).
+Run a single unit test: `npm test -- --run src/config/configureStore.test.jsx` (or pass `-t "name"` to filter by test name). Node 22.22.2+ (`.nvmrc`, `engines` in package.json).
 
-CI (`.github/workflows/ci.yml`) runs, in order: `npm ci --legacy-peer-deps` → lint → `vitest run` → build → Playwright. Match this locally before pushing.
+CI (`.github/workflows/ci.yml`) runs, in order: `npm ci` → lint → `vitest run` → build → Playwright. Match this locally before pushing.
 
 ## Architecture
 
