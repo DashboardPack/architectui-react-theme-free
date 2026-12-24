@@ -1,5 +1,7 @@
 import React from 'react';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleXmark } from '@fortawesome/free-solid-svg-icons';
 
 class ModalCustomCloseIcon extends React.Component {
   constructor(props) {
@@ -18,15 +20,24 @@ class ModalCustomCloseIcon extends React.Component {
   }
 
   render() {
+    const closeIcon = (
+      <button
+        type="button"
+        className="btn btn-link ms-auto p-0"
+        aria-label="Close"
+        onClick={this.toggle}
+      >
+        <FontAwesomeIcon icon={faCircleXmark} size="lg" />
+      </button>
+    );
+
     return (
       <span className="d-inline-block mb-2 me-2">
         <Button color="primary" onClick={this.toggle}>
           Custom Close Icon
         </Button>
         <Modal isOpen={this.state.modal} toggle={this.toggle} className={this.props.className}>
-          <ModalHeader toggle={this.toggle} charCode="Y">
-            Modal title
-          </ModalHeader>
+          <ModalHeader close={closeIcon}>Modal title</ModalHeader>
           <ModalBody>
             Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
             incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud

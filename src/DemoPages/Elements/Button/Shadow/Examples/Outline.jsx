@@ -220,7 +220,7 @@ class ButtonsShadowOutline extends Component {
               <Card className="main-card mb-3">
                 <CardBody>
                   <CardTitle>Block Level</CardTitle>
-                  <Button outline blockclassName="mb-2 me-2 btn-shadow" size="lg" color="primary">
+                  <Button outline block className="mb-2 me-2 btn-shadow" size="lg" color="primary">
                     Block Large
                   </Button>
                   <Button outline block className="mb-2 me-2 btn-shadow" color="primary">

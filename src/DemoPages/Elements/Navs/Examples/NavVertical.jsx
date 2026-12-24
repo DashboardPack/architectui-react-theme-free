@@ -380,11 +380,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
@@ -392,11 +392,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-rounded">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
@@ -404,11 +404,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-shadow">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
@@ -416,11 +416,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-hover-link">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
@@ -428,11 +428,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-hover-primary">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
@@ -440,20 +440,20 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-hover-link">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>
+                              <DropdownItem toggle={false}>
                                 <i className="dropdown-icon lnr-inbox"> </i>
                                 <span>Menus</span>
                               </DropdownItem>
-                              <DropdownItem>
+                              <DropdownItem toggle={false}>
                                 <i className="dropdown-icon lnr-file-empty"> </i>
                                 <span>Settings</span>
                               </DropdownItem>
-                              <DropdownItem>
+                              <DropdownItem toggle={false}>
                                 <i className="dropdown-icon lnr-book"> </i>
                                 <span>Actions</span>
                               </DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>
+                              <DropdownItem toggle={false}>
                                 <i className="dropdown-icon lnr-picture"> </i>
                                 <span>Dividers</span>
                               </DropdownItem>
@@ -464,11 +464,11 @@ export default class NavsVertical extends React.Component {
                           <Card className="p-1 mb-2 card-border">
                             <div className="dropdown-menu dropdown-menu-inline dropdown-menu-rounded dropdown-menu-hover-primary">
                               <DropdownItem header>Header</DropdownItem>
-                              <DropdownItem>Menus</DropdownItem>
-                              <DropdownItem>Settings</DropdownItem>
-                              <DropdownItem>Actions</DropdownItem>
+                              <DropdownItem toggle={false}>Menus</DropdownItem>
+                              <DropdownItem toggle={false}>Settings</DropdownItem>
+                              <DropdownItem toggle={false}>Actions</DropdownItem>
                               <DropdownItem divider />
-                              <DropdownItem>Dividers</DropdownItem>
+                              <DropdownItem toggle={false}>Dividers</DropdownItem>
                             </div>
                           </Card>
                         </Col>
