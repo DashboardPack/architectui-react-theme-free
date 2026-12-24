@@ -1,8 +1,40 @@
+// How many children each animation of loaders.css is made for (its demo/demo.html)
+const childCounts = {
+  'ball-pulse': 3,
+  'ball-grid-pulse': 9,
+  'ball-clip-rotate': 1,
+  'ball-clip-rotate-pulse': 2,
+  'square-spin': 1,
+  'ball-clip-rotate-multiple': 2,
+  'ball-pulse-rise': 5,
+  'ball-rotate': 1,
+  'cube-transition': 2,
+  'ball-zig-zag': 2,
+  'ball-zig-zag-deflect': 2,
+  'ball-triangle-path': 3,
+  'ball-scale': 1,
+  'line-scale': 5,
+  'line-scale-party': 4,
+  'ball-scale-multiple': 3,
+  'ball-pulse-sync': 3,
+  'ball-beat': 3,
+  'line-scale-pulse-out': 5,
+  'line-scale-pulse-out-rapid': 5,
+  'ball-scale-ripple': 1,
+  'ball-scale-ripple-multiple': 3,
+  'ball-spin-fade-loader': 8,
+  'line-spin-fade-loader': 8,
+  'triangle-skew-spin': 1,
+  pacman: 5,
+  'ball-grid-beat': 9,
+  'semi-circle-spin': 1,
+};
+
 /**
  * CSS-only drop-in replacement for `react-loaders`. The heavy lifting (the
  * animations themselves) is done by the `loaders.css` package that's already
  * imported at the entry point — this component just emits the DOM shape
- * those keyframes expect (`.loader-inner.<type>` with a handful of children).
+ * those keyframes expect (`.loader-inner.<type>` with a fixed number of children).
  *
  * Accepts the same props the original did so consumer sites don't have to
  * change markup:
@@ -11,10 +43,6 @@
  *   active   — when false, renders nothing
  *   color    — inline background color applied to each pulse child
  *   innerClassName — pass-through for custom styling
- *
- * Typed counts per animation vary; five children cover every loader
- * variant shipped with loaders.css without visual glitches on the ones that
- * only animate three.
  */
 function Loader({
   type = 'ball-pulse',
@@ -32,11 +60,9 @@ function Loader({
     <div className="loader" role="status" aria-live="polite" {...rest}>
       <span className="visually-hidden">Loading…</span>
       <div className={`loader-inner ${type}${innerClassName ? ` ${innerClassName}` : ''}`}>
-        <div style={dotStyle} />
-        <div style={dotStyle} />
-        <div style={dotStyle} />
-        <div style={dotStyle} />
-        <div style={dotStyle} />
+        {Array.from({ length: childCounts[type] ?? 1 }, (_, i) => (
+          <div key={i} style={dotStyle} />
+        ))}
       </div>
     </div>
   );
@@ -47,36 +73,7 @@ function Loader({
  * dropdown of every available loader; matches the shape `react-loaders`
  * exported so `Object.keys(Types).map(...)` keeps working unchanged.
  */
-export const Types = {
-  'ball-pulse': 'ball-pulse',
-  'ball-grid-pulse': 'ball-grid-pulse',
-  'ball-clip-rotate': 'ball-clip-rotate',
-  'ball-clip-rotate-pulse': 'ball-clip-rotate-pulse',
-  'square-spin': 'square-spin',
-  'ball-clip-rotate-multiple': 'ball-clip-rotate-multiple',
-  'ball-pulse-rise': 'ball-pulse-rise',
-  'ball-rotate': 'ball-rotate',
-  'cube-transition': 'cube-transition',
-  'ball-zig-zag': 'ball-zig-zag',
-  'ball-zig-zag-deflect': 'ball-zig-zag-deflect',
-  'ball-triangle-path': 'ball-triangle-path',
-  'ball-scale': 'ball-scale',
-  'line-scale': 'line-scale',
-  'line-scale-party': 'line-scale-party',
-  'ball-scale-multiple': 'ball-scale-multiple',
-  'ball-pulse-sync': 'ball-pulse-sync',
-  'ball-beat': 'ball-beat',
-  'line-scale-pulse-out': 'line-scale-pulse-out',
-  'line-scale-pulse-out-rapid': 'line-scale-pulse-out-rapid',
-  'ball-scale-ripple': 'ball-scale-ripple',
-  'ball-scale-ripple-multiple': 'ball-scale-ripple-multiple',
-  'ball-spin-fade-loader': 'ball-spin-fade-loader',
-  'line-spin-fade-loader': 'line-spin-fade-loader',
-  'triangle-skew-spin': 'triangle-skew-spin',
-  pacman: 'pacman',
-  'ball-grid-beat': 'ball-grid-beat',
-  'semi-circle-spin': 'semi-circle-spin',
-};
+export const Types = Object.fromEntries(Object.keys(childCounts).map((name) => [name, name]));
 
 export { Loader };
 export default Loader;

@@ -170,7 +170,7 @@ class LoadersBasicExample extends Component {
                         <div className="loader-wrapper d-flex justify-content-center align-items-center">
                           <Loader type="triangle-skew-spin" />
                         </div>
-                        <p>angle-skew-spin</p>
+                        <p>triangle-skew-spin</p>
                       </div>
                       <div className="font-icon-wrapper float-start me-3 mb-3">
                         <div className="loader-wrapper d-flex justify-content-center align-items-center">
