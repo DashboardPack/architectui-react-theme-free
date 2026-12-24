@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 // Curated set of top-level demo routes. The app uses HashRouter, so every URL
 // is `/#/path`. Each case gives the route plus one piece of copy that the
-// page must render after navigation to confirm the component tree actually
-// mounted (not just a blank shell with no JS errors).
+// page must render in its content area, so that a menu entry of the same name
+// cannot make the test pass.
 const routes = [
   // Dashboards
   { hash: '#/dashboards/analytics', expect: /Analytics/i },
@@ -25,7 +25,6 @@ const routes = [
   { hash: '#/elements/navigation', expect: /Nav/i },
   // Forms
   { hash: '#/forms/controls', expect: /Form|Controls/i },
-  { hash: '#/forms/datatables', expect: /Table|Data/i },
   // Tables
   { hash: '#/tables/datatables', expect: /Table|Data/i },
   // Charts
@@ -52,9 +51,7 @@ for (const route of routes) {
 
     await page.goto(`/${route.hash}`, { waitUntil: 'networkidle' });
 
-    // Every page should render the header with the app title somewhere.
-    await expect(page.locator('body')).toBeVisible();
-    await expect(page.locator('body')).toContainText(route.expect, { timeout: 10_000 });
+    await expect(page.locator('#main-content')).toContainText(route.expect, { timeout: 10_000 });
 
     // Third-party widgets sometimes log benign warnings as errors; treat those
     // as soft failures. Hard-fail on anything referencing our own source, on
@@ -66,3 +63,24 @@ for (const route of routes) {
     expect(hardErrors, `Hard console errors: ${hardErrors.join('\n')}`).toHaveLength(0);
   });
 }
+
+for (const hash of ['#/no-such-section/page', '#/components/no-such-page', '#/dashboards']) {
+  test(`unknown address goes to the start page: ${hash}`, async ({ page }) => {
+    await page.goto(`/${hash}`);
+    await expect(page).toHaveURL(/#\/dashboards\/crm$/);
+    await expect(page.locator('#main-content')).toContainText(/CRM/i);
+  });
+}
+
+test('the Bootstrap carousel moves to the next slide', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+
+  await page.goto('/#/components/carousel', { waitUntil: 'networkidle' });
+  const carousel = page.locator('.carousel').first();
+  const active = carousel.locator('.carousel-indicators button.active');
+  const before = await active.getAttribute('aria-label');
+  await carousel.getByRole('button', { name: 'Next' }).click();
+  await expect(active).not.toHaveAttribute('aria-label', before);
+  expect(pageErrors).toEqual([]);
+});

@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Test
         run: npx vitest run
 
@@ -40,7 +43,7 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Smoke test every demo route
+      - name: Playwright smoke test
         run: npx playwright test --project=chromium
 
       - name: Upload Playwright report on failure
