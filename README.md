@@ -100,7 +100,7 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 2. **Install Dependencies**
 
    ```bash
-   npm install --legacy-peer-deps
+   npm install
    ```
 
 3. **Start Development Server**
@@ -222,7 +222,7 @@ See [STARTER.md](STARTER.md) for the full "strip to starter" guide. Short versio
 
 GitHub Actions runs on every push and pull request using the Node version pinned in [.nvmrc](.nvmrc). Pipeline:
 
-1. `npm ci --legacy-peer-deps`
+1. `npm ci`
 2. `npm run lint`
 3. `npx vitest run`
 4. `npm run build`
