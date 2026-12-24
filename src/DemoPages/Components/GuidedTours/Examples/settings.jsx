@@ -11,4 +11,5 @@ export const themeColors = {
   dark: '#3f6ad8',
   light: '#3ac47d',
   black: 'var(--bs-body-color)',
+  link: 'var(--bs-link-color)',
 };

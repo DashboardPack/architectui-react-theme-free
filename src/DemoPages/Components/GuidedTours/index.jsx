@@ -31,16 +31,16 @@ const tourConfig = [
     content: () => (
       <div>
         <Glitch data-glitch="Styled">Styled</Glitch>
-        <Text color="#e5e5e5">
+        <Text>
           The <Tooltip data-tooltip="this helper ⬇">tourist guide</Tooltip> could be dressed in any
           way, using custom components, styles and so on…
         </Text>
-        <Text color="#373737" size=".7em" style={{ marginTop: '.7em' }}>
-          <Link href="https://codepen.io/lbebber/full/ypgql/" color="dark" nospaces>
+        <Text size=".7em" style={{ marginTop: '.7em' }}>
+          <Link href="https://codepen.io/lbebber/full/ypgql/" color="link" nospaces>
             Text effect
           </Link>{' '}
           by{' '}
-          <Link href="https://twitter.com/lucasbebber" color="dark" nospaces>
+          <Link href="https://twitter.com/lucasbebber" color="link" nospaces>
             Lucas Bebber
           </Link>
         </Text>
@@ -56,8 +56,9 @@ const tourConfig = [
         &quot;Oh, I forgot something inside the bus&hellip;&quot;{' '}
         <button
           style={{
-            border: '1px solid #f7f7f7',
+            border: '1px solid var(--bs-border-color)',
             background: 'none',
+            color: 'inherit',
             padding: '.3em .7em',
             fontSize: 'inherit',
             display: 'block',
@@ -96,6 +97,21 @@ const tourConfig = [
     content: 'And the Tour could be observing changes to update the view, try clicking the button…',
   },
 ];
+
+// The tour sets its colors inline; these follow light and dark mode
+const tourStyles = {
+  popover: (base) => ({
+    ...base,
+    borderRadius: 5,
+    color: 'var(--bs-body-color)',
+    backgroundColor: 'var(--bs-body-bg)',
+  }),
+  arrow: (base, { disabled }) => ({
+    ...base,
+    color: disabled ? 'var(--bs-tertiary-color)' : 'var(--bs-body-color)',
+  }),
+  close: (base) => ({ ...base, color: 'inherit' }),
+};
 
 function GuidedToursInner() {
   const { setIsOpen } = useTour();
@@ -149,7 +165,7 @@ function GuidedToursInner() {
 
 export default function GuidedToursExample() {
   return (
-    <TourProvider steps={tourConfig} styles={{ popover: (base) => ({ ...base, borderRadius: 5 }) }}>
+    <TourProvider steps={tourConfig} styles={tourStyles}>
       <GuidedToursInner />
     </TourProvider>
   );

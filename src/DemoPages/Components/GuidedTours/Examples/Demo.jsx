@@ -43,7 +43,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -76,7 +76,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -89,7 +89,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -120,7 +120,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -156,7 +156,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -177,7 +177,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
@@ -188,7 +188,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
@@ -199,7 +199,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
