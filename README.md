@@ -12,7 +12,16 @@ ArchitectUI React is a feature-rich, free admin dashboard template designed for 
 
 This template offers clean, responsive design with a comprehensive set of UI components, charts, forms, and layout options. Perfect for startups, enterprises, and developers looking for a production-ready admin dashboard solution.
 
-## What's New in 4.9.3
+## What's New in 4.9.4
+
+Smaller page loads, dependency refresh and fixes — see [Changelog.md](Changelog.md) for the full detail.
+
+- **About 36% less JavaScript on every page** (560 kB → 360 kB gzipped): the chart libraries load only on the pages that use them.
+- **Plain `npm install` works**, without `--legacy-peer-deps`.
+- **Needs Node.js 22.22.2+, 24.15+ or 26+.**
+- **Fixed**: an empty chart on Content Boxes, tab bars that made four Buttons pages and two others scroll sideways on phones, blank icons, and the React errors in the development console.
+
+## Previous Release: 4.9.3
 
 Dependency refresh and Bootstrap 5.3.9 — see [Changelog.md](Changelog.md) for the full detail.
 
@@ -61,7 +70,7 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 - **Vitest 4** - First-party test runner with React Testing Library
 - **Bootstrap 5.3.9** - Modern CSS framework with utilities
 - **Redux Toolkit** - State management
-- **React Router v8.4** - Navigation and routing
+- **React Router v8.5** - Navigation and routing
 - **Sass/SCSS** - Advanced styling capabilities
 
 ### UI Components
@@ -85,7 +94,7 @@ A charts release — see [Changelog.md](Changelog.md) for the full detail.
 
 ### Prerequisites
 
-- **Node.js** (LTS version) - [Download here](https://nodejs.org/en/download/)
+- **Node.js** 22.22.2+, 24.15+ or 26+ - [Download here](https://nodejs.org/en/download/)
 - **npm** or **yarn** package manager
 
 ### Installation
@@ -233,7 +242,7 @@ See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Charts
 
-The template's charts use [Chart.js](https://www.chartjs.org/) 4.5 (MIT) through [react-chartjs-2](https://react-chartjs-2.js.org/) (MIT), plus Recharts (MIT) on some dashboards and widgets. Zooming uses [chartjs-plugin-zoom](https://www.chartjs.org/chartjs-plugin-zoom/) (MIT, with hammerjs, MIT).
+The template's charts use [Chart.js](https://www.chartjs.org/) 4.6 (MIT) through [react-chartjs-2](https://react-chartjs-2.js.org/) (MIT), plus Recharts (MIT) on some dashboards and widgets. Zooming uses [chartjs-plugin-zoom](https://www.chartjs.org/chartjs-plugin-zoom/) (MIT).
 
 Import `src/config/chartTheme.js` instead of `chart.js/auto` in any component that draws a Chart.js chart. It registers Chart.js and sets `Chart.defaults` to match the template: the body font, colours from the Bootstrap CSS variables (`--bs-primary`, `--bs-body-color`, `--bs-border-color`, …), subtle horizontal gridlines, rounded bars and dark tooltips. When dark mode is switched on or off, charts already on the page pick up the new colours. It also exports helpers used by the demos — `chartColors()`, `verticalGradient()` for area fills, `sparklineOptions()`, and the `centerTextPlugin` / `arcPercentPlugin` inline plugins for gauges and donuts. `src/components/ZoomableChart` wraps a chart with drag / Ctrl + wheel / pinch zooming and zoom buttons.
 
@@ -342,16 +351,16 @@ Upgrade to **[ArchitectUI React PRO](https://dashboardpack.com/theme-details/arc
 ### Dependencies
 
 - **UI Framework**: Bootstrap 5.3.9, Reactstrap 9.2.3
-- **Charts**: Chart.js 4.5 (react-chartjs-2, chartjs-plugin-zoom), Recharts 3.10
-- **Maps**: Leaflet 1.9, react-simple-maps 3.0
-- **Icons**: FontAwesome 7.2, React Icons 5.6
+- **Charts**: Chart.js 4.6 (react-chartjs-2, chartjs-plugin-zoom), Recharts 3.11
+- **Maps**: Leaflet 1.9, react-simple-maps 5.1
+- **Icons**: FontAwesome 7.3, React Icons 5.7
 - **Forms**: React Select, React Datepicker, @react-input/mask, rc-input-number
 - **Editor**: react-simple-wysiwyg
 - **Notifications**: SweetAlert2, React Toastify
-- **Animations**: Framer Motion 12.40
-- **State Management**: Redux Toolkit 2.12, React Redux 9.3
-- **Build Tools**: Vite 8, Sass 1.99
-- **Quality**: ESLint 9 (flat config), Prettier 3, Vitest 4 + React Testing Library 16, Playwright 1.59
+- **Animations**: Framer Motion 15
+- **State Management**: Redux Toolkit 2.17, React Redux 9.3
+- **Build Tools**: Vite 8.4, Sass 1.109
+- **Quality**: ESLint 9 (flat config), Prettier 3, Vitest 5 + React Testing Library 16, Playwright 1.66
 
 ### Performance Features
 

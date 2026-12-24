@@ -170,6 +170,10 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 600,
       rolldownOptions: {
         output: {
+          // Needed with includeDependenciesRecursively: false below. Chunks may then
+          // import each other in a circle, and without this option the app would
+          // crash at startup, depending on which pages you keep.
+          strictExecutionOrder: true,
           codeSplitting: {
             // By default Rolldown also moves everything a matched module imports
             // into its group. The chart libraries import React and Redux, which

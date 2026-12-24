@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.9.4] - 2026-12-24
+
+Smaller page loads, dependency refresh and fixes. **Node.js 22.22.2+, 24.15+ or 26+ is now required** (jsdom 31 and React Router 8.5 no longer support older versions), and installing no longer needs `--legacy-peer-deps`.
+
+### Changed
+
+- **The JavaScript every page loads is about 36% smaller** (560 kB to 360 kB gzipped). Every page used to download Recharts and Chart.js, even without a chart on it. They are now split with Vite 8's `codeSplitting` option in `vite.config.js` and load only on the pages that use them.
+- **Plain `npm install` works.** The peer dependencies resolve without `--legacy-peer-deps`; CI runs a plain `npm ci`. `prop-types`, which the template used without declaring it, is now listed in `package.json`.
+- **Major upgrades**: chartjs-plugin-zoom 2 to 3 (no longer needs Hammer.js), react-chartjs-2 5 to 6, framer-motion 14 to 15, and for development @testing-library/jest-dom 8 and glob 15.
+- Vite 8.4, Recharts 3.11, React Router 8.5.5, Redux Toolkit 2.17, react-simple-maps 5.1, react-easy-crop 6.3, styled-components 6.7, Sass 1.109 and the remaining minor and patch releases.
+- **ESLint stays on 9.x** (`eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not declare ESLint 10 support yet) and **Sass on 1.x** (Bootstrap 5.3.9 does not compile with Sass 2).
+
+### Fixed
+
+- **Widgets > Content Boxes**: the live sparkline in the "Servers" box was empty.
+- **Phones**: the tab bars on four Buttons pages, Icons and Dashboard Boxes were wider than the screen, so the page scrolled sideways. They wrap now.
+- **Blank icons** on the Analytics dashboard and in the rating examples.
+- **Development console**: no more React errors about unknown props, nested headings, or state updates before mounting on the tabs, cards, block loading, guided tour, sparkline, content box, login, register and forgot password pages.
+- **Timers**: the live sparklines and the "mix" Chart.js example kept running after you left the page.
+- **STARTER.md** pointed at files that had moved, and imported from `react-router-dom`.
+
+### Verification
+
+- `npm run lint` 0 errors, 23 unit tests, production build; CI also runs 25 Playwright route smoke tests.
+- All 73 demo routes loaded in Chromium from the production build at 1440px and 390px: zero console errors, zero failed requests, no horizontal overflow.
+- The app you get by following STARTER.md was built and loaded too.
+- `npm audit`: 0 vulnerabilities.
+
 ## [4.9.3] - 2026-11-16
 
 Dependency refresh and Bootstrap 5.3.9.
