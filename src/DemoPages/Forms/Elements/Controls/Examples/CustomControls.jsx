@@ -5,7 +5,7 @@ export default class FormsCustomControls extends React.Component {
   render() {
     return (
       <Fragment>
-        <Form>
+        <Form onSubmit={(e) => e.preventDefault()}>
           <Row>
             <Col md="6">
               <Card className="main-card mb-3">

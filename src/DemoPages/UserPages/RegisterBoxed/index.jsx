@@ -1,5 +1,16 @@
 import React, { Fragment } from 'react';
-import { Col, Row, Button, FormGroup, Label, Input } from 'reactstrap';
+import {
+  Col,
+  Row,
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  Form,
+  FormGroup,
+  Label,
+  Input,
+} from 'reactstrap';
 
 // Layout
 
@@ -9,9 +20,11 @@ const RegisterBoxed = () => (
       <div className="d-flex h-100 justify-content-center align-items-center">
         <Col md="8" className="mx-auto app-login-box">
           <div className="app-logo-inverse mx-auto mb-3" />
-          <div className="modal-dialog w-100">
-            <div className="modal-content">
-              <div className="modal-body">
+          <Card className="shadow-lg border-0">
+            {/* Demo: send the data to your server here. Without preventDefault() the browser
+              would add everything that was typed to the page address. */}
+            <Form onSubmit={(e) => e.preventDefault()}>
+              <CardBody>
                 <h4 className="modal-title mt-2">
                   <div>Welcome,</div>
                   <span>
@@ -86,8 +99,8 @@ const RegisterBoxed = () => (
                     Recover Password
                   </a>
                 </h6>
-              </div>
-              <div className="modal-footer d-block text-center">
+              </CardBody>
+              <CardFooter className="d-block text-center">
                 <Button
                   color="primary"
                   className="btn-wide btn-pill btn-shadow btn-hover-shine"
@@ -95,9 +108,9 @@ const RegisterBoxed = () => (
                 >
                   Create Account
                 </Button>
-              </div>
-            </div>
-          </div>
+              </CardFooter>
+            </Form>
+          </Card>
           <div className="text-center text-white opacity-8 mt-3">
             Copyright &copy; ArchitectUI 2023
           </div>

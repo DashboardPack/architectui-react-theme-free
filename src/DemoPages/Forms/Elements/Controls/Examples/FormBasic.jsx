@@ -36,7 +36,7 @@ export default class FormsDefault extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Controls Types</CardTitle>
-                      <Form>
+                      <Form onSubmit={(e) => e.preventDefault()}>
                         <FormGroup>
                           <Label for="exampleEmail">Email</Label>
                           <Input
@@ -98,7 +98,7 @@ export default class FormsDefault extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Sizing</CardTitle>
-                      <Form>
+                      <Form onSubmit={(e) => e.preventDefault()}>
                         <Input className="mb-2" placeholder="lg" bsSize="lg" />
                         <Input className="mb-2" placeholder="default" />
                         <Input className="mb-2" placeholder="sm" bsSize="sm" />
@@ -118,7 +118,7 @@ export default class FormsDefault extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Checkboxes & Radios</CardTitle>
-                      <Form>
+                      <Form onSubmit={(e) => e.preventDefault()}>
                         <FormGroup tag="fieldset">
                           <FormGroup check>
                             <Label check>

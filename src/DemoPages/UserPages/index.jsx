@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 const Login = lazy(() => import('./Login/'));
@@ -19,6 +19,7 @@ const UserPages = () => (
         <Route path="register-boxed" element={<RegisterBoxed />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="forgot-password-boxed" element={<ForgotPasswordBoxed />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

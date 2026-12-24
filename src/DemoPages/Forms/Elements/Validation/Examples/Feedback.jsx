@@ -34,7 +34,7 @@ export default class FormsFeedback extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Basic</CardTitle>
-                      <Form>
+                      <Form onSubmit={(e) => e.preventDefault()}>
                         <FormGroup>
                           <Label for="exampleEmail">Input without validation</Label>
                           <Input />
@@ -61,7 +61,7 @@ export default class FormsFeedback extends React.Component {
                   <Card className="main-card mb-3">
                     <CardBody className="pb-5">
                       <CardTitle>Alternate Style</CardTitle>
-                      <Form>
+                      <Form onSubmit={(e) => e.preventDefault()}>
                         <FormGroup>
                           <Label for="exampleEmail">Input without validation</Label>
                           <Input />

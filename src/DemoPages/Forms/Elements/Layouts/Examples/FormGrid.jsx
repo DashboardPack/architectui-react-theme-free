@@ -31,7 +31,7 @@ export default class FormGrid extends React.Component {
               <Card className="main-card mb-3">
                 <CardBody>
                   <CardTitle>Grid</CardTitle>
-                  <Form>
+                  <Form onSubmit={(e) => e.preventDefault()}>
                     <FormGroup row>
                       <Label for="exampleEmail" sm={2}>
                         Email

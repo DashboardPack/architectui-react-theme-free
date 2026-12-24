@@ -101,7 +101,7 @@ class CardsBlockLoadingExample extends Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Loader Customization</CardTitle>
-                      <Form className="mt-4">
+                      <Form className="mt-4" onSubmit={(e) => e.preventDefault()}>
                         <FormGroup row>
                           <Col sm={8}>
                             <Input
