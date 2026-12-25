@@ -1,5 +1,73 @@
 # Changelog
 
+## [4.9.4] - 2026-12-25
+
+Smaller page loads, dependency refresh, working color schemes and dark mode, and many fixes. **Node.js 22.22.2+, 24.15+ or 26+ is now required** (jsdom 31 and React Router 8.5 no longer support older versions), and installing no longer needs `--legacy-peer-deps`.
+
+### Upgrade notes
+
+- **Packages that no page uses are gone** from `package.json`: `@fortawesome/fontawesome-free`, `@uiw/react-color`, `ajv`, `ajv-keywords`, `chroma-js`, `date-arithmetic`, `glob`, `hamburgers`, `rc-input-number`, `react-bootstrap`, `react-datepicker`, `react-paginate`, `react-popper`, `react-textarea-autosize`, `react-widgets`, `redux`, `slick-carousel` and `validator`. If your own code imports one of them, add it to your project with `npm install`.
+- **Dark mode is now a choice.** New visitors see the light design. Until now a visitor whose system is set to dark got a half dark page. To go back to following the system, set `darkMode: 'auto'` in `src/reducers/ThemeOptions.jsx`.
+- **reactstrap's `Carousel` and `UncontrolledCarousel` do not work with React 19.** If you use them in your own pages, switch to `src/components/SimpleCarousel.jsx`.
+
+### Added
+
+- **Dark rules for the template's own layout and widgets** (`src/assets/themes/_dark-mode.scss`): header, sidebar, footer, page titles, cards, tabs, tables, progress circles, icons, calendar, mailbox, chat, modals, popovers, menus, typeahead tokens, chart tooltips and the settings panel. Toastify notifications, Sweet Alerts and map popups stay light boxes with dark text.
+- **`SimpleCarousel`**, a small carousel with Bootstrap's markup.
+- **Unknown addresses go to the start page.** They used to show an empty page.
+- **Tests across the template** in `tests/`: every import and menu link leads somewhere, every form handles its submit, and all color schemes compile. The Playwright tests measure the text contrast in an open modal, a popover, the guided tour, and menu entries and table rows under the mouse, in light and dark mode. CI also checks the formatting.
+- **The README lists the pages that have no entry in the sidebar.**
+
+### Changed
+
+- **The JavaScript shared by all pages is about 36% smaller** (560 kB to 360 kB gzipped). Every page used to download Recharts and Chart.js, even without a chart on it. They are now split with Vite 8's `codeSplitting` option in `vite.config.js` and load only on the pages that use them.
+- **Plain `npm install` works.** The peer dependencies resolve without `--legacy-peer-deps`; CI runs a plain `npm ci`. `prop-types`, which the template used without declaring it, is now listed in `package.json`.
+- **Major upgrades**: chartjs-plugin-zoom 2 to 3 (no longer needs Hammer.js), react-chartjs-2 5 to 6, framer-motion 14 to 15, and for development @testing-library/jest-dom 8.
+- Vite 8.4, Recharts 3.11, React Router 8.5.5, Redux Toolkit 2.17, react-simple-maps 5.1, react-easy-crop 6.3, styled-components 6.7, Sass 1.109 and the remaining minor and patch releases.
+- **ESLint stays on 9.x** (`eslint-plugin-react` and `eslint-plugin-jsx-a11y` do not declare ESLint 10 support yet) and **Sass on 1.x** (Bootstrap 5.3.9 does not compile with Sass 2).
+
+### Removed
+
+- **The Tree View page** (`#/components/tree-view`).
+- **Example files that no page showed**: color picker, date picker, dropdown list, multi-select, number picker, auto-growing text area, form wizard, and the data tables with a fixed header and with pivoting, together with the styles that only they used.
+- `config-overrides.js` and the `patch-finddomnode.js` scripts, leftovers of the earlier build setup.
+
+### Fixed
+
+- **Color schemes**: choosing any scheme in `src/assets/themes/_layout-variables.scss` stopped the build with "Undefined mixin". All nine compile.
+- **Carousel**: the Bootstrap carousel examples crashed the whole page as soon as a slide changed.
+- **Forms**: submitting a login, register, password or example form reloaded the page and put the typed text, passwords included, in the page address.
+- **Login, Register and Forgot Password (boxed)**: the white box, its spacing and the footer with the button were missing.
+- **Notifications** appeared behind the header. The Toastify example offers all its types again, and every option in it has an effect.
+- **Calendar**: in the Week and Day views the day names stood beside the wrong columns and events were drawn outside theirs. The headings fit on phones.
+- **Input mask**: typing the country code along with the number doubled it (`+491234567` became `+49 49 123 45`).
+- **Loading indicators**: every animation gets the number of parts it is made for. `square-spin` covered its neighbours, and three others were drawn several times.
+- **Slideshow with text on images**: on phones the text was squeezed into a 38px column and broken into pieces of words.
+- **Phones**: the lists of Mailbox, Chat and FAQ Section open above the content at full width. The tab bars on four Buttons pages, Icons and Dashboard Boxes wrap instead of making the page scroll sideways. No page scrolls sideways at 320px either, nor on tablets, where Navigation Menus, Shadow Buttons, the CRM dashboard and Minimal dashboard 1 did.
+- **Tabs**: the tab bars at the top of 26 pages did not mark the open tab until you clicked one, and `defaultActiveKey` had no effect. The selected tab was white on white on the Sales dashboard and in the animated tabs example.
+- **Sidebar**: the group of the current page is open after loading, and in icon-only mode the menu opens properly on hover.
+- **Keyboard and screen readers**: Tab no longer stops in the closed settings panel, in closed menu groups or in the closed phone menu, and menu groups report whether they are open.
+- **Dropdown entries** on Navigation Menus, Chat and Mailbox threw an error when clicked.
+- **Ratings** without their own symbols showed nothing; they show stars. Other blank icons in the rating examples and on the Analytics dashboard are back.
+- **Modals**: the examples with a custom close button and a custom close icon have a visible, working one.
+- **Guided tour**: two steps pointed outside the window. Its box follows dark mode, and the sentence in step 4 was light gray on white.
+- **Block loading** covered the cards with solid white. The card shows through again, and the cover follows dark mode.
+- **CRM dashboard**: opening "Variation 2" logged chart size warnings in the console.
+- **Settings panel**: the buttons for the theme mode are readable, and the chosen header or sidebar color is marked.
+- **Widgets > Content Boxes**: the live sparkline in the "Servers" box was empty.
+- **Development console**: no more React errors about unknown props, nested headings, or state updates before mounting on the tabs, cards, block loading, guided tour, sparkline, content box, login, register and forgot password pages.
+- **Timers**: the live sparklines and the "mix" Chart.js example kept running after you left the page.
+- **`FooterDots`**, a ready-made footer piece the template itself does not use, had a wrong import path.
+- **STARTER.md** pointed at files that had moved, imported from `react-router-dom`, left out a line without which the dev server showed an error, and did not name every test that belongs to the demo pages.
+
+### Verification
+
+- `npm run lint` 0 errors, 79 unit tests, 44 Playwright tests, production build.
+- All 70 demo pages loaded in Chromium from the production build at 1440px and 390px, in light and dark mode: zero console errors. No horizontal overflow at 1440, 1200, 992, 768, 390 and 320px.
+- Modals, popovers, tooltips, menus, guided tour, block loading, notifications, typeahead, chart tooltips, map popups and the settings panel opened in light and dark mode.
+- STARTER.md followed to the end: lint, unit tests, build, dev server and Playwright tests pass.
+- `npm audit`: 0 vulnerabilities.
+
 ## [4.9.3] - 2026-11-16
 
 Dependency refresh and Bootstrap 5.3.9.

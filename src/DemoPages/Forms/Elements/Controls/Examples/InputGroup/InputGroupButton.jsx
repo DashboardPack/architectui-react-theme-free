@@ -55,11 +55,7 @@ export default class FormInputGroupButton extends React.Component {
         </InputGroup>
         <br />
         <InputGroup>
-          <Dropdown
-            addonType="prepend"
-            isOpen={this.state.splitButtonOpen}
-            toggle={this.toggleSplit}
-          >
+          <Dropdown isOpen={this.state.splitButtonOpen} toggle={this.toggleSplit}>
             <Button outline>Split Button</Button>
             <DropdownToggle split outline />
           </Dropdown>

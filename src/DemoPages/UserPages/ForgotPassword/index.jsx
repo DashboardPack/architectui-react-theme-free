@@ -89,8 +89,10 @@ export default class ForgotPassword extends Component {
                   <span>Use the form below to recover it.</span>
                 </h4>
                 <div>
-                  <Form>
-                    <Row form>
+                  {/* Demo: send the data to your server here. Without preventDefault() the browser
+                      would add everything that was typed to the page address. */}
+                  <Form onSubmit={(e) => e.preventDefault()}>
+                    <Row>
                       <Col md={12}>
                         <FormGroup>
                           <Label for="exampleEmail">Email</Label>

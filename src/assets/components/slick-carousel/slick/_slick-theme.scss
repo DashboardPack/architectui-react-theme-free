@@ -138,7 +138,8 @@ $slick-opacity-not-active: 0.25 !default;
     position: relative;
     z-index: 15;
     text-align: center;
-    margin: 0 ($spacer-lg * 2);
+    // Room for the arrows, as long as at least 15rem are left for the text
+    margin: 0 clamp(0px, (100% - 15rem) / 2, #{$spacer-lg * 2});
 
     h3 {
       font-size: $h3-font-size;

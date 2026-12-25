@@ -784,7 +784,7 @@ const IonIconsExample = () => (
                     </Col>
                     <Col md="2">
                       <div className="font-icon-wrapper">
-                        <IoIosInfinite fontSize="60px" color="#333" />
+                        <IoIosInfinite fontSize="60px" />
                         <p>rotate=true</p>
                       </div>
                     </Col>
@@ -810,7 +810,7 @@ const IonIconsExample = () => (
                     {iconData.map((IconName, index) => (
                       <Col md="2" key={IconName}>
                         <div className="font-icon-wrapper">
-                          <IconName fontSize="35px" color="#333" />
+                          <IconName fontSize="35px" />
                           <p>{IconData[index]}</p>
                         </div>
                       </Col>

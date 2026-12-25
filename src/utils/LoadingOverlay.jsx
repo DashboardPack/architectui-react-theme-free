@@ -26,7 +26,7 @@ const LoadingOverlay = ({
       alignItems: 'center',
       justifyContent: 'center',
       zIndex: 1000,
-      background: 'rgba(255, 255, 255, 0.7)',
+      background: 'rgba(var(--bs-body-bg-rgb), 0.7)',
     };
 
     if (styles.overlay && typeof styles.overlay === 'function') {

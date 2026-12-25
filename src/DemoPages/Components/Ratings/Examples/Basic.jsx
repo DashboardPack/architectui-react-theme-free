@@ -16,7 +16,7 @@ import {
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { IoIosFilm, IoIosStar } from 'react-icons/io';
+import { IoIosFilm, IoIosStar, IoIosThumbsUp } from 'react-icons/io';
 class RatingsBasicExample extends Component {
   constructor(props) {
     super(props);
@@ -208,12 +208,12 @@ class RatingsBasicExample extends Component {
                       stop={10}
                       emptySymbol={
                         <span className="opacity-4">
-                          <ion-icon color="#f7b924" fontSize="2.6rem" name="thumbs-up"></ion-icon>
+                          <IoIosThumbsUp color="#f7b924" fontSize="2.6rem" />
                         </span>
                       }
                       fullSymbol={
                         <span>
-                          <ion-icon color="#f7b924" fontSize="2.6rem" name="thumbs-up"></ion-icon>
+                          <IoIosThumbsUp color="#f7b924" fontSize="2.6rem" />
                         </span>
                       }
                     />

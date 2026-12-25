@@ -1,10 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import themeOptionsReducer from '../reducers/ThemeOptions';
 import reducers from '../reducers';
-import {
-  loadPersistedThemeOptions,
-  subscribeThemeOptionsPersistence,
-} from './persistThemeOptions';
+import { loadPersistedThemeOptions, subscribeThemeOptionsPersistence } from './persistThemeOptions';
 
 /**
  * Build the Redux store. Reads any persisted `ThemeOptions` subset from

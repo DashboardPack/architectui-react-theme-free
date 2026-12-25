@@ -61,8 +61,8 @@ describe('ThemeOptions reducer', () => {
     });
   });
 
-  it('defaults darkMode to auto and round-trips explicit values', () => {
-    expect(initialState.darkMode).toBe('auto');
+  it('defaults darkMode to light and round-trips explicit values', () => {
+    expect(initialState.darkMode).toBe('light');
     expect(setDarkMode('dark')).toEqual({ type: SET_DARK_MODE, darkMode: 'dark' });
     expect(reducer(initialState, setDarkMode('dark')).darkMode).toBe('dark');
     expect(reducer(initialState, setDarkMode('light')).darkMode).toBe('light');

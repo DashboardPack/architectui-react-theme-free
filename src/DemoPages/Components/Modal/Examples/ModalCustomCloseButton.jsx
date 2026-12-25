@@ -19,8 +19,8 @@ class ModalCustomCloseButton extends React.Component {
 
   render() {
     const closeBtn = (
-      <button className="btn-close" onClick={this.toggle}>
-        &times;
+      <button type="button" className="btn btn-sm btn-outline-danger ms-auto" onClick={this.toggle}>
+        Close
       </button>
     );
 

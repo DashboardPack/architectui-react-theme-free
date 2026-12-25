@@ -46,15 +46,12 @@ export default class ErrorBoundary extends Component {
         role="alert"
         className="d-flex align-items-center justify-content-center vh-100 p-4 bg-light"
       >
-        <div
-          className="card shadow-sm"
-          style={{ maxWidth: 720, width: '100%' }}
-        >
+        <div className="card shadow-sm" style={{ maxWidth: 720, width: '100%' }}>
           <div className="card-body p-4">
             <h1 className="h4 mb-3 text-danger">Something went wrong</h1>
             <p className="mb-3 text-muted">
-              The page hit an unexpected error. Reloading usually clears it.
-              If it comes back, please copy the details below into an issue.
+              The page hit an unexpected error. Reloading usually clears it. If it comes back,
+              please copy the details below into an issue.
             </p>
             <pre
               className="bg-light border rounded p-3 small mb-4"
@@ -63,11 +60,7 @@ export default class ErrorBoundary extends Component {
               {message}
               {devMode && stack ? `\n\n${stack}` : null}
             </pre>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={this.handleReload}
-            >
+            <button type="button" className="btn btn-primary" onClick={this.handleReload}>
               Reload page
             </button>
           </div>

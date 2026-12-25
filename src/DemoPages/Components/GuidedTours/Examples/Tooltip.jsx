@@ -3,7 +3,7 @@ import { themeColors } from './settings';
 
 export default styled.span`
   position: relative;
-  color: ${themeColors.dark};
+  color: ${themeColors.link};
 
   &:after {
     content: attr(data-tooltip);

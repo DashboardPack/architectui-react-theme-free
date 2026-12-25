@@ -1,10 +1,23 @@
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faStar } from '@fortawesome/free-solid-svg-icons';
 
 // Local replacement for `react-rating` (last published 2022). Preserves the
 // flexible API the demo relies on: `emptySymbol` / `fullSymbol` can each be a
 // React node, a className string, or an array of className strings (one per
 // position). Supports `stop`, `initialRating`, `readonly`, fractional display
-// (e.g. 2.5), and `onClick` / `onChange`.
+// (e.g. 2.5), and `onClick` / `onChange`. Without symbols it draws stars.
+
+const defaultEmptySymbol = (
+  <span className="text-muted opacity-3">
+    <FontAwesomeIcon icon={faStar} />
+  </span>
+);
+const defaultFullSymbol = (
+  <span className="text-primary">
+    <FontAwesomeIcon icon={faStar} />
+  </span>
+);
 
 function renderSymbol(symbol, index) {
   if (Array.isArray(symbol)) return <span className={symbol[index % symbol.length]} />;
@@ -18,8 +31,8 @@ export default function Rating({
   step = 1,
   initialRating = 0,
   readonly = false,
-  emptySymbol = '',
-  fullSymbol = '',
+  emptySymbol = defaultEmptySymbol,
+  fullSymbol = defaultFullSymbol,
   onClick,
   onChange,
 }) {

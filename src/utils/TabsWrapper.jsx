@@ -12,8 +12,11 @@ export const Tabs = ({
 }) => {
   const [activeKey, setActiveKey] = useState(defaultActiveKey);
 
-  // Extract TabPane children
-  const tabPanes = React.Children.toArray(children).filter((child) => child.type === TabPane);
+  // Not React.Children.toArray: it rewrites the keys, and `defaultActiveKey` would match no pane
+  const tabPanes = [];
+  React.Children.forEach(children, (child) => {
+    if (child?.type === TabPane) tabPanes.push(child);
+  });
 
   const activePane = tabPanes.find((pane) => pane.key === activeKey) || tabPanes[0];
 
@@ -25,7 +28,7 @@ export const Tabs = ({
           {tabPanes.map((pane) => (
             <button
               key={pane.key}
-              className={`tab-button ${activeKey === pane.key ? 'active' : ''}`}
+              className={`tab-button ${pane === activePane ? 'active' : ''}`}
               onClick={() => setActiveKey(pane.key)}
               type="button"
             >
@@ -39,7 +42,7 @@ export const Tabs = ({
       <div className="tab-content">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeKey}
+            key={activePane?.key}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -59,6 +62,7 @@ export const Tabs = ({
           }
           .tabs-nav {
             display: flex;
+            flex-wrap: wrap;
             position: relative;
           }
           .tab-button {

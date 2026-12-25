@@ -28,7 +28,7 @@ class FormInputGroupButtonDropdown extends React.Component {
     return (
       <Fragment>
         <InputGroup>
-          <Dropdown addonType="prepend" isOpen={this.state.dropdownOpen} toggle={this.toggle}>
+          <Dropdown isOpen={this.state.dropdownOpen} toggle={this.toggle}>
             <DropdownToggle caret>Button Dropdown</DropdownToggle>
             <DropdownMenu>
               <DropdownItem header>Header</DropdownItem>

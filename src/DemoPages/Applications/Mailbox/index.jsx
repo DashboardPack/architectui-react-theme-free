@@ -679,26 +679,26 @@ export default class Mailbox extends Component {
                         <small className="ms-1">Important</small>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem className="d-flex align-items-center">
+                        <DropdownItem toggle={false} className="d-flex align-items-center">
                           <div className="badge ms-0 me-3 badge-dot badge-dot-xl bg-success">
                             Dark
                           </div>
                           Important
                         </DropdownItem>
-                        <DropdownItem className="d-flex align-items-center">
+                        <DropdownItem toggle={false} className="d-flex align-items-center">
                           <div className="badge ms-0 me-3 badge-dot badge-dot-xl bg-danger">
                             Dark
                           </div>
                           Favourites
                         </DropdownItem>
-                        <DropdownItem className="d-flex align-items-center">
+                        <DropdownItem toggle={false} className="d-flex align-items-center">
                           <div className="badge ms-0 me-3 badge-dot badge-dot-xl bg-warning">
                             Dark
                           </div>
                           Actions
                         </DropdownItem>
                         <DropdownItem divider />
-                        <DropdownItem className="d-flex align-items-center">
+                        <DropdownItem toggle={false} className="d-flex align-items-center">
                           <div className="badge ms-0 me-3 badge-dot badge-dot-xl bg-primary">
                             Dark
                           </div>

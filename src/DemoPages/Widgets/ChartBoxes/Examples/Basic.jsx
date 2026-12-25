@@ -292,7 +292,7 @@ class BasicExample extends Component {
                     <div className="icon-wrapper rounded">
                       <div className="icon-wrapper-bg bg-focus" />
                       <div className="center-svg">
-                        <IoIosCar color="#333333" fontSize="2rem" />
+                        <IoIosCar fontSize="2rem" />
                       </div>
                     </div>
                     <div className="widget-numbers">

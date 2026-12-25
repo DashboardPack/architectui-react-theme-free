@@ -278,7 +278,7 @@ class ButtonsShadowGradients extends Component {
             </Col>
             <Col lg="6">
               <Row>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Checkbox Buttons</CardTitle>
@@ -357,7 +357,7 @@ class ButtonsShadowGradients extends Component {
                     </CardBody>
                   </Card>
                 </Col>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Radio Buttons</CardTitle>

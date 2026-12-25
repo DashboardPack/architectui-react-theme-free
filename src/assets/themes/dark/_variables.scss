@@ -160,7 +160,7 @@ $table-cell-padding-sm: 0.3rem;
 $popover-max-width: 320px;
 $popover-box-shadow: $box-shadow-default;
 $popover-border-color: $card-border-color;
-$popover-header-bg: $white;
+$popover-header-bg: var(--bs-body-bg);
 
 // Color Modifiers
 
@@ -199,23 +199,5 @@ $list-group-border-color: rgba($primary, 0.08);
 @each $color, $value in $theme-colors {
   .border-#{$color} {
     border-color: $value;
-  }
-}
-
-// List Group
-
-@each $color, $value in $theme-colors {
-  @include list-group-item-variant($color, color-level($color, -9), color-level($color, 6));
-}
-
-// Background
-
-@each $color, $value in $theme-colors {
-  @include bg-variant('.bg-#{$color}', $value);
-}
-
-@if $enable-gradients {
-  @each $color, $value in $theme-colors {
-    @include bg-gradient-variant('.bg-gradient-#{$color}', $value);
   }
 }

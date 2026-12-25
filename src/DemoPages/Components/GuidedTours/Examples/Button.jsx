@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { headingSizes, themeColors } from './settings';
+import { headingSizes, styleProps, themeColors } from './settings';
 
 const styles = `
     border: 0;
@@ -21,12 +21,12 @@ const Link = styled.a`
   ${styles};
 `;
 
-const StyledButton = styled(Button)`
+const StyledButton = styled(Button).withConfig(styleProps('h', 'color'))`
   font-size: ${(props) => (props.h ? headingSizes[props.h - 1] : 'inherit')};
   background-color: ${(props) => themeColors[props.color] || themeColors.dark};
 `;
 
-const StyledLink = styled(Link)`
+const StyledLink = styled(Link).withConfig(styleProps('h', 'bg', 'color', 'nospaces'))`
   text-decoration: none;
   font-size: ${(props) => (props.h ? headingSizes[props.h - 1] : 'inherit')};
   background: ${(props) => (props.bg ? themeColors[props.bg] : 'none')};

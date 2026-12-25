@@ -80,7 +80,8 @@ export default function LiquidGauge({
   }
   d += `L ${cx + innerRadius} ${cy + innerRadius} L ${cx - innerRadius} ${cy + innerRadius} Z`;
 
-  const waveFill = gradient && gradientStops ? `url(#${gradId})` : waveStyle.fill || circleStyle.fill;
+  const waveFill =
+    gradient && gradientStops ? `url(#${gradId})` : waveStyle.fill || circleStyle.fill;
 
   const textContent = textRenderer
     ? textRenderer({ value: display, height: size, width: size, textSize, percent })
@@ -130,13 +131,7 @@ export default function LiquidGauge({
         <path d={d} style={{ fill: waveFill, fillOpacity: waveStyle.fillOpacity ?? 1 }} />
       </g>
 
-      <text
-        x={textX}
-        y={textY}
-        textAnchor="middle"
-        dominantBaseline="central"
-        style={textStyle}
-      >
+      <text x={textX} y={textY} textAnchor="middle" dominantBaseline="central" style={textStyle}>
         {textContent}
       </text>
       <g clipPath={`url(#${waveClipId})`}>

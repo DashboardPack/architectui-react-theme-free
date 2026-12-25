@@ -100,7 +100,9 @@ export default class Login extends Component {
                 </h6>
                 <Row className="divider" />
                 <div>
-                  <Form>
+                  {/* Demo: send the data to your server here. Without preventDefault() the browser
+                      would add everything that was typed to the page address. */}
+                  <Form onSubmit={(e) => e.preventDefault()}>
                     <Row>
                       <Col md={6}>
                         <FormGroup>

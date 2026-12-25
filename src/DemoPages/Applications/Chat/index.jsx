@@ -330,7 +330,7 @@ export default class Chat extends Component {
                     </div>
                     <Nav vertical>
                       <NavItem>
-                        <DropdownItem>
+                        <DropdownItem toggle={false}>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">
@@ -352,7 +352,7 @@ export default class Chat extends Component {
                         </DropdownItem>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem active>
+                        <DropdownItem toggle={false} active>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">
@@ -374,7 +374,7 @@ export default class Chat extends Component {
                         </DropdownItem>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem>
+                        <DropdownItem toggle={false}>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">
@@ -396,7 +396,7 @@ export default class Chat extends Component {
                         </DropdownItem>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem>
+                        <DropdownItem toggle={false}>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">
@@ -418,7 +418,7 @@ export default class Chat extends Component {
                         </DropdownItem>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem>
+                        <DropdownItem toggle={false}>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">
@@ -440,7 +440,7 @@ export default class Chat extends Component {
                         </DropdownItem>
                       </NavItem>
                       <NavItem>
-                        <DropdownItem>
+                        <DropdownItem toggle={false}>
                           <div className="widget-content p-0">
                             <div className="widget-content-wrapper">
                               <div className="widget-content-left me-3">

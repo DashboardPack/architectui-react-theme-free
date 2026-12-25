@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 const RegularTables = lazy(() => import('./RegularTables'));
@@ -11,6 +11,7 @@ const Tables = () => (
       <Routes>
         <Route path="regular-tables" element={<RegularTables />} />
         <Route path="datatables" element={<DataTables />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

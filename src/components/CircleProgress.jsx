@@ -17,7 +17,12 @@ const CircleProgress = ({
   const offset = circumference - (percent / 100) * circumference;
 
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      style={{ maxWidth: '100%', height: 'auto' }}
+    >
       {/* Background circle (trail) */}
       <circle
         cx={size / 2}
@@ -48,7 +53,7 @@ const CircleProgress = ({
         dominantBaseline="central"
         textAnchor="middle"
         fontSize={size * 0.2}
-        fill="#333"
+        fill="currentColor"
       >
         {percent}%
       </text>

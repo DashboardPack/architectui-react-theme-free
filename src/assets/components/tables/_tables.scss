@@ -528,7 +528,7 @@
   border-bottom: 1px solid #e9ecef;
   transition: box-shadow 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow: inset 0 0 0 0 transparent;
-  color: #545cd8;
+  color: $primary;
 }
 
 .rdt_TableCell {

@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  Button,
-  Modal,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  Input,
-  Form,
-  FormGroup,
-} from 'reactstrap';
+import { Button, Modal, ModalHeader, ModalBody, ModalFooter, Input, Form } from 'reactstrap';
 
 class ModalBackdrop extends React.Component {
   constructor(props) {
@@ -40,7 +31,7 @@ class ModalBackdrop extends React.Component {
     return (
       <span className="d-inline-block mb-2 me-2">
         <Form className="d-flex align-items-center" onSubmit={(e) => e.preventDefault()}>
-          <FormGroup className="me-2">
+          <div className="me-2">
             <Input
               bsSize="sm"
               className="me-1"
@@ -53,7 +44,7 @@ class ModalBackdrop extends React.Component {
               <option value="false">false</option>
               <option value="static">"static"</option>
             </Input>
-          </FormGroup>
+          </div>
           <Button color="primary" onClick={this.toggle}>
             Modal Backdrop
           </Button>

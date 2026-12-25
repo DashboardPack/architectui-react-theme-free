@@ -101,7 +101,7 @@ class BlockLoadingExample extends Component {
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Loader Customization</CardTitle>
-                      <Form className="mt-4">
+                      <Form className="mt-4" onSubmit={(e) => e.preventDefault()}>
                         <FormGroup row>
                           <Col sm={8}>
                             <Input
@@ -129,13 +129,7 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
+                    styles={{ overlay: (base) => ({ ...base, background: 'rgba(0, 0, 0, 0.5)' }) }}
                     spinner={<Loader color="#ffffff" active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 text-white card-border bg-dark">
@@ -170,13 +164,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3" inverse color="success">
@@ -192,13 +179,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="card-hover-shadow-2x mb-3">
@@ -225,13 +205,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="card-hover-shadow card-border mb-3">
@@ -258,13 +231,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 text-dark card-border" inverse color="light">
@@ -282,13 +248,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="main-card mb-3">
@@ -357,13 +316,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="main-card mb-3">
@@ -449,13 +401,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="main-card mb-3">
@@ -537,13 +482,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="main-card mb-3">
@@ -596,13 +534,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3">
@@ -687,13 +618,6 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     spinner={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3">
@@ -777,34 +701,29 @@ class BlockLoadingExample extends Component {
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
+                    styles={{ overlay: (base) => ({ ...base, background: 'rgba(0, 0, 0, 0.5)' }) }}
                     className="block-overlay-dark"
                     spinner={<Loader color="#fff" active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 card-tabs text-white card-border" color="focus">
-                      <Tabs tabsWrapperClass="card-header" {...this.state} />
+                      <Tabs
+                        tabsWrapperClass="card-header"
+                        items={this.state.items}
+                        selectedTabKey={this.state.selectedTabKey}
+                      />
                     </Card>
                   </LoadingOverlay>
                   <LoadingOverlay
                     tag="div"
                     active={this.state.active}
-                    styles={{
-                      overlay: (base) => ({
-                        ...base,
-                        background: '#fff',
-                        opacity: 0.5,
-                      }),
-                    }}
                     loader={<Loader active type={this.state.loaderType} />}
                   >
                     <Card className="mb-3 card-tabs">
-                      <Tabs tabsWrapperClass="card-header" {...this.state} />
+                      <Tabs
+                        tabsWrapperClass="card-header"
+                        items={this.state.items}
+                        selectedTabKey={this.state.selectedTabKey}
+                      />
                     </Card>
                   </LoadingOverlay>
                 </Col>

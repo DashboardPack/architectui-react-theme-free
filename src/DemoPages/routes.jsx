@@ -36,6 +36,8 @@ export default function demoRoutes() {
       <Route path="/apps/*" element={lazyRoute(Applications, 'ball-pulse')} />
       <Route path="/dashboards/*" element={lazyRoute(Dashboards, 'ball-grid-cy')} />
       <Route path="/" element={<Navigate to="/dashboards/crm" replace />} />
+      {/* Unknown address */}
+      <Route path="*" element={<Navigate to="/dashboards/crm" replace />} />
     </>
   );
 }

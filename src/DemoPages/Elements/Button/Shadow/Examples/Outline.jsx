@@ -220,7 +220,7 @@ class ButtonsShadowOutline extends Component {
               <Card className="main-card mb-3">
                 <CardBody>
                   <CardTitle>Block Level</CardTitle>
-                  <Button outline blockclassName="mb-2 me-2 btn-shadow" size="lg" color="primary">
+                  <Button outline block className="mb-2 me-2 btn-shadow" size="lg" color="primary">
                     Block Large
                   </Button>
                   <Button outline block className="mb-2 me-2 btn-shadow" color="primary">
@@ -290,7 +290,7 @@ class ButtonsShadowOutline extends Component {
             </Col>
             <Col lg="6">
               <Row>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Checkbox Buttons</CardTitle>
@@ -387,7 +387,7 @@ class ButtonsShadowOutline extends Component {
                     </CardBody>
                   </Card>
                 </Col>
-                <Col lg="6">
+                <Col xl="6">
                   <Card className="main-card mb-3">
                     <CardBody>
                       <CardTitle>Radio Buttons</CardTitle>

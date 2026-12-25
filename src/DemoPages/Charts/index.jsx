@@ -19,6 +19,7 @@ const Charts = () => (
         <Route path="chartjs-advanced" element={<ChartJsAdvanced />} />
         {/* Old URL of this page, kept so existing links and bookmarks still work */}
         <Route path="apexcharts" element={<Navigate to="../chartjs-advanced" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

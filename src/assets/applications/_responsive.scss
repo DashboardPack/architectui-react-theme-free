@@ -10,8 +10,15 @@
   }
 
   .open-mobile-menu {
+    // The list opens above the content; beside it, the page gets too wide.
+    .app-inner-layout__wrapper {
+      flex-direction: column;
+    }
+
     .app-inner-layout__sidebar {
       display: block !important;
+      flex: none !important;
+      width: 100% !important;
     }
   }
 }

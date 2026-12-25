@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import SuspenseFallback from '../../Layout/AppMain/SuspenseFallback';
 
 const AnalyticsDashboard = lazy(() => import('./Analytics/'));
@@ -19,6 +19,7 @@ const Dashboards = () => (
         <Route path="crm" element={<CRMDashboard />} />
         <Route path="minimal-dashboard-1" element={<MinimalDashboard1 />} />
         <Route path="minimal-dashboard-2" element={<MinimalDashboard2 />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   </Fragment>

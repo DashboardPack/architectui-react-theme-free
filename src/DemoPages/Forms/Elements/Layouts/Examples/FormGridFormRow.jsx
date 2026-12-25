@@ -31,7 +31,7 @@ export default class FormGridFormRow extends React.Component {
               <Card className="main-card mb-3">
                 <CardBody>
                   <CardTitle>Grid Rows</CardTitle>
-                  <Form>
+                  <Form onSubmit={(e) => e.preventDefault()}>
                     <Row>
                       <Col md={6}>
                         <FormGroup>

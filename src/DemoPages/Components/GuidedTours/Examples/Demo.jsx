@@ -5,7 +5,6 @@ import Text from './Text';
 import Heading from './Heading';
 import Row from './Row';
 import Box from './Box';
-import Scrollable from './Scrollable';
 import Image from './Image';
 import { Button, Link } from './Button';
 import PropTypes from 'prop-types';
@@ -44,7 +43,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -77,7 +76,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -90,7 +89,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -121,7 +120,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -157,7 +156,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
             </Link>
             <Text size=".7em">
               Image by{' '}
-              <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+              <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                 Kate Hoolahan
               </Link>
             </Text>
@@ -178,7 +177,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
@@ -189,7 +188,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
@@ -200,7 +199,7 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
               </Link>
               <Text size=".7em">
                 Image by{' '}
-                <Link href="https://twitter.com/hoolahk" color="dark" nospaces>
+                <Link href="https://twitter.com/hoolahk" color="link" nospaces>
                   Kate Hoolahan
                 </Link>
               </Text>
@@ -208,21 +207,6 @@ export default function Demo({ openTour, isShowingMore, toggleShowMore }) {
           </Row>
         )}
       </Section>
-      <Scrollable>
-        <Link
-          style={{
-            width: '70%',
-            marginTop: '200vh',
-            marginBottom: '200vh',
-            boxShadow: '0 .5em 3em rgba(0,0,0,.3)',
-          }}
-          data-tut="reactour__scroll--hidden"
-          href="https://dribbble.com/shots/2783174-Funny-little-bird"
-          nospaces
-        >
-          <Image src="https://cdn.dribbble.com/users/235991/screenshots/2783174/tweetydr-01.png" />
-        </Link>
-      </Scrollable>
     </div>
   );
 }

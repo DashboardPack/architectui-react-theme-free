@@ -32,13 +32,12 @@ const initialState = {
 // var createReactClass = require('create-react-class');
 
 class Graph extends React.Component {
-  UNSAFE_componentWillMount() {
-    this.setState(initialState);
-  }
+  state = initialState;
+
   componentDidMount() {
     var _this = this;
 
-    setInterval(function () {
+    this.interval = setInterval(function () {
       var oldDataSet = _this.state.datasets[0];
       var newData = [];
 
@@ -60,6 +59,11 @@ class Graph extends React.Component {
       _this.setState(newState);
     }, 5000);
   }
+
+  componentWillUnmount() {
+    clearInterval(this.interval);
+  }
+
   render() {
     return <Line data={this.state} />;
   }

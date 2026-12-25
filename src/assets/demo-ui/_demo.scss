@@ -66,6 +66,10 @@
   width: 150px;
   height: 100px;
   float: left;
+
+  & + p {
+    clear: both;
+  }
 }
 
 // Slick slider

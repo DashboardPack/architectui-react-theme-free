@@ -189,13 +189,21 @@ class BasicExample extends Component {
       value: 48,
       popoverOpen: false,
     };
-    setInterval(
+  }
+
+  componentDidMount() {
+    // The live charts show at most 150 points, so older ones can go
+    this.interval = setInterval(
       () =>
-        this.setState({
-          data: this.state.data.concat([boxMullerRandom()]),
-        }),
+        this.setState(({ data }) => ({
+          data: [...data.slice(-149), boxMullerRandom()],
+        })),
       350
     );
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.interval);
   }
 
   toggle(tab) {
@@ -312,25 +320,27 @@ class BasicExample extends Component {
                                 </div>
                               </div>
                               <div className="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
-                                <ResponsiveContainer height="100%">
-                                  <AreaChart
-                                    data={data55}
-                                    margin={{
-                                      top: -10,
-                                      right: 0,
-                                      left: 0,
-                                      bottom: 0,
-                                    }}
-                                  >
-                                    <Tooltip />
-                                    <Area
-                                      type="monotoneX"
-                                      dataKey="uv"
-                                      strokeWidth={0}
-                                      fill="#16aaff"
-                                    />
-                                  </AreaChart>
-                                </ResponsiveContainer>
+                                {this.state.activeTab2 === '222' && (
+                                  <ResponsiveContainer height="100%">
+                                    <AreaChart
+                                      data={data55}
+                                      margin={{
+                                        top: -10,
+                                        right: 0,
+                                        left: 0,
+                                        bottom: 0,
+                                      }}
+                                    >
+                                      <Tooltip />
+                                      <Area
+                                        type="monotoneX"
+                                        dataKey="uv"
+                                        strokeWidth={0}
+                                        fill="#16aaff"
+                                      />
+                                    </AreaChart>
+                                  </ResponsiveContainer>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -1014,12 +1024,11 @@ class BasicExample extends Component {
                         </Col>
                         <Col md="8">
                           <div className="chart-wrapper">
-                            <ResponsiveContainer height={250}>
-                              <Sparklines height={90} data={this.state.data} limit={30}>
-                                <SparklinesBars style={{ fill: '#41c3f9', fillOpacity: '.25' }} />
-                                <SparklinesLine style={{ stroke: '#41c3f9', fill: 'none' }} />
-                              </Sparklines>
-                            </ResponsiveContainer>
+                            {/* Sparklines size themselves; inside a ResponsiveContainer they collapse */}
+                            <Sparklines height={90} data={this.state.data} limit={30}>
+                              <SparklinesBars style={{ fill: '#41c3f9', fillOpacity: '.25' }} />
+                              <SparklinesLine style={{ stroke: '#41c3f9', fill: 'none' }} />
+                            </Sparklines>
                           </div>
                         </Col>
                       </Row>
@@ -1190,7 +1199,7 @@ class BasicExample extends Component {
                                   y="0px"
                                   viewBox="0 0 288 288"
                                 >
-                                  <path fill="#333333">
+                                  <path fill="currentColor">
                                     <animate
                                       repeatCount="indefinite"
                                       attributeName="d"
@@ -1458,24 +1467,26 @@ class BasicExample extends Component {
                                 </div>
                               </div>
                               <div className="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
-                                <ResponsiveContainer height="100%">
-                                  <LineChart
-                                    data={data55}
-                                    margin={{
-                                      top: 5,
-                                      right: 10,
-                                      left: 10,
-                                      bottom: 0,
-                                    }}
-                                  >
-                                    <Line
-                                      type="monotone"
-                                      dataKey="pv"
-                                      stroke="#3ac47d"
-                                      strokeWidth={3}
-                                    />
-                                  </LineChart>
-                                </ResponsiveContainer>
+                                {this.state.activeTab2 === '222' && (
+                                  <ResponsiveContainer height="100%">
+                                    <LineChart
+                                      data={data55}
+                                      margin={{
+                                        top: 5,
+                                        right: 10,
+                                        left: 10,
+                                        bottom: 0,
+                                      }}
+                                    >
+                                      <Line
+                                        type="monotone"
+                                        dataKey="pv"
+                                        stroke="#3ac47d"
+                                        strokeWidth={3}
+                                      />
+                                    </LineChart>
+                                  </ResponsiveContainer>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -2142,7 +2153,7 @@ class BasicExample extends Component {
                 <Col md="12">
                   <Card className="main-card mb-3">
                     <ListGroup flush>
-                      <ListGroupItem className="center-elem">
+                      <ListGroupItem className="center-elem flex-wrap">
                         <div className="widget-content p-0">
                           <div className="widget-content-wrapper">
                             <div className="widget-content-left me-3">
